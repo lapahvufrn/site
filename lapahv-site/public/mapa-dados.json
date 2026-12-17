@@ -1,0 +1,205 @@
+{
+ "ficticio": true,
+ "projetos": [
+  {
+   "id": "ensinar",
+   "n": "Ensinar e Aprender",
+   "nome": "Ensinar e Aprender: ações educativas de prevenção em doenças parasitárias",
+   "publico": "CMEIs (educação infantil)",
+   "forma": "circle"
+  },
+  {
+   "id": "ciencia",
+   "n": "Ciência e Prevenção",
+   "nome": "Ciência e Prevenção de Doenças Parasitárias",
+   "publico": "Escolas de ensino médio",
+   "forma": "square"
+  },
+  {
+   "id": "evento",
+   "n": "Eventos e feiras",
+   "nome": "Eventos e feiras",
+   "publico": "Público geral",
+   "forma": "diamond"
+  }
+ ],
+ "acoes": [
+  {
+   "id": "a1",
+   "titulo": "Feira de ciências no campus",
+   "bairro": "Lagoa Nova",
+   "publico": "Comunidade universitária e escolas visitantes",
+   "temas": [
+    "ascaris",
+    "taenia"
+   ],
+   "foto": "img/equipe.jpg",
+   "texto": "Mesa com modelos em pelúcia, microscópio e o microscópio virtual no tablet.",
+   "projeto": "evento"
+  },
+  {
+   "id": "a2",
+   "titulo": "Doutor Helmintinho no CMEI",
+   "bairro": "Lagoa Azul",
+   "publico": "Crianças de 3 a 5 anos",
+   "temas": [
+    "higiene"
+   ],
+   "foto": "img/caixa-cmei.jpg",
+   "texto": "Brincadeira de adivinhar objetos pelo tato para falar de mãos limpas.",
+   "projeto": "ensinar"
+  },
+  {
+   "id": "a3",
+   "titulo": "Roda de conversa com as turmas",
+   "bairro": "Filipe Camarão",
+   "publico": "Crianças e professoras",
+   "temas": [
+    "higiene",
+    "giardia"
+   ],
+   "foto": "img/cmei-roda.jpg",
+   "texto": "Teatro curto sobre o caminho dos parasitos até a barriga.",
+   "projeto": "ensinar"
+  },
+  {
+   "id": "a4",
+   "titulo": "Oficina sobre esquistossomose",
+   "bairro": "Pajuçara",
+   "publico": "Estudantes do ensino médio",
+   "temas": [
+    "schistosoma"
+   ],
+   "foto": "img/oficina-schistosoma.jpg",
+   "texto": "Ciclo do Schistosoma mansoni com modelo e prancha.",
+   "projeto": "ciencia"
+  },
+  {
+   "id": "a5",
+   "titulo": "Coleta e devolutiva às famílias",
+   "bairro": "Planalto",
+   "publico": "Famílias das crianças",
+   "temas": [
+    "higiene"
+   ],
+   "foto": "img/cmei-criancas.jpg",
+   "texto": "Entrega dos resultados com orientação de prevenção.",
+   "projeto": "ensinar"
+  },
+  {
+   "id": "a6",
+   "titulo": "Feira de saúde na escola",
+   "bairro": "Quintas",
+   "publico": "Estudantes do ensino médio",
+   "temas": [
+    "ascaris",
+    "ancilo"
+   ],
+   "foto": "img/tenia-gigante.jpg",
+   "texto": "A tênia gigante de pelúcia fez sucesso com as turmas.",
+   "projeto": "ciencia"
+  },
+  {
+   "id": "a7",
+   "titulo": "Jogos e modelos na escola pública",
+   "lonlat": [
+    -35.4,
+    -5.9
+   ],
+   "publico": "Estudantes do ensino médio",
+   "temas": [
+    "ascaris",
+    "toxocara"
+   ],
+   "foto": "img/modelos-pelucia.jpg",
+   "texto": "Parasitoses de pessoas e de animais domésticos, de cães e gatos a ovelhas e cabras.",
+   "projeto": "ciencia"
+  },
+  {
+   "id": "a8",
+   "titulo": "Modelos acessíveis em sala",
+   "lonlat": [
+    -35.355,
+    -5.86
+   ],
+   "publico": "Estudantes com deficiência visual ou auditiva",
+   "temas": [
+    "higiene"
+   ],
+   "foto": "img/tenia-gigante.jpg",
+   "texto": "Modelos para explorar com as mãos e materiais pensados para todos os alunos.",
+   "projeto": "ciencia"
+  },
+  {
+   "id": "a9",
+   "titulo": "Semana de ciência e tecnologia",
+   "bairro": "Tirol",
+   "publico": "Público geral",
+   "temas": [
+    "ascaris"
+   ],
+   "foto": "img/tablet-feira.jpg",
+   "texto": "Primeira vez do microscópio virtual com o público.",
+   "projeto": "evento"
+  },
+  {
+   "id": "a10",
+   "titulo": "Doutor Helmintinho e lavagem das mãos",
+   "bairro": "Nossa Senhora da Apresentação",
+   "publico": "Crianças de 3 a 5 anos",
+   "temas": [
+    "higiene",
+    "enterobius"
+   ],
+   "foto": "img/caixa-tatil.jpg",
+   "texto": "Tinta que brilha mostra onde a lavagem não chegou.",
+   "projeto": "ensinar"
+  },
+  {
+   "id": "a11",
+   "titulo": "Palestra para professores",
+   "bairro": "Ponta Negra",
+   "publico": "Professores do ensino médio",
+   "temas": [
+    "higiene"
+   ],
+   "foto": "img/oficina-schistosoma.jpg",
+   "texto": "Como trabalhar as parasitoses em sala, com jogos e modelos.",
+   "projeto": "ciencia"
+  },
+  {
+   "id": "a12",
+   "titulo": "Exposição na praça",
+   "bairro": "Redinha",
+   "publico": "Moradores e turistas",
+   "temas": [
+    "toxocara"
+   ],
+   "foto": "img/modelos-pelucia.jpg",
+   "texto": "Uma Só Saúde: cães, areia de praça e as mãos das crianças.",
+   "projeto": "evento"
+  }
+ ],
+ "roteiro": [
+  {
+   "t": "Onde tudo começou",
+   "acao": "a9",
+   "texto": "Numa semana de ciência no centro da cidade, o microscópio virtual estreou com o público."
+  },
+  {
+   "t": "Ensinar e Aprender nos CMEIs",
+   "acao": "a3",
+   "texto": "Nos CMEIs de Natal, rodas de conversa, teatro e caixa tátil com as crianças, as famílias e as professoras."
+  },
+  {
+   "t": "Ciência e Prevenção no ensino médio",
+   "acao": "a7",
+   "texto": "Nas escolas de ensino médio, as parasitoses de pessoas e de animais, com jogos e modelos acessíveis."
+  },
+  {
+   "t": "De volta ao campus",
+   "acao": "a1",
+   "texto": "Feira na UFRN, onde as escolas visitantes conhecem o laboratório."
+  }
+ ]
+}
