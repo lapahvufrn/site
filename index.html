@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>LaPaHV · UFRN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: científico e acolhedor, direto com pais, professores e pesquisadores.
+   IDEA: um caderno de bancada aberto: fichas coladas com fita, papel quadriculado, campo do microscópio.
+   PICTURE: a equipe colada como ficha + o campo do microscópio mostrando os modelos de pelúcia.
+   COLOUR and TYPE: design system LaPaHV (Floresta, Esmeralda, Sálvia, creme, Lugol); Bricolage + Plex Sans + Plex Mono.
+   LAYOUT: cabeçalho fixo, faixas de largura total, conteúdo até 1240px, tudo empilha abaixo de 600px. */
+:root{color-scheme:light dark;
+ --floresta:#134a3f;--esmeralda:#348568;--salvia:#82ae86;--creme:#f5f0ea;--lugol:#d9a23a;
+ --bg:light-dark(#f5f0ea,#0d211c);--raised:light-dark(#fff,#15302a);--tint:light-dark(#e6efe3,#1b3a32);
+ --ink:light-dark(#0e2621,#eef0ea);--muted:light-dark(#3d5a52,#b7c9c0);--line:light-dark(#e2ddd4,#2a4a41);
+ --title:light-dark(#134a3f,#e6efe3);--accent:light-dark(#348568,#82ae86);--grid:light-dark(#e2ddd4,#1a332d);
+ --shadow:light-dark(#134a3f,#05110e);--edge:light-dark(#0e2621,#82ae86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;color:var(--title);margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1;letter-spacing:-.035em}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.03em}
+h3{font-size:22px;line-height:1.15;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--accent)}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.grid-paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);background-size:44px 44px}
+.forest{background:#134a3f;color:#f5f0ea}.forest h2,.forest h3{color:#f5f0ea}.forest p{color:#dfe8df}
+.sage{background:#82ae86;color:#0e2621}.sage h2,.sage h3{color:#0e2621}
+.tag{display:inline-block;font:500 13px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--muted)}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;border:2px solid var(--edge);background:var(--raised);color:var(--ink);font:600 15.5px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.solid{background:#134a3f;color:#f5f0ea;border-color:#134a3f}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--shadow)}
+:focus-visible{outline:3px solid var(--lugol);outline-offset:3px}
+/* cabeçalho */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img,.brand svg{width:44px;height:44px;object-fit:contain}
+.word{font:800 26px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;color:var(--title)}.word b{color:var(--accent);font-weight:800}
+nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+nav a[aria-current=page]{background:var(--tint);color:var(--title);font-weight:600}
+.menu{display:none;margin-left:auto}
+@media(max-width:960px){.menu{display:inline-flex}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{padding:12px}}
+/* fichas e fita */
+.ficha{position:relative;background:var(--raised);border:3px solid var(--edge);border-radius:8px;box-shadow:8px 8px 0 var(--shadow)}
+.fita{position:absolute;top:-16px;left:50%;width:130px;height:32px;margin-left:-65px;background:rgba(217,162,58,.85);z-index:2}
+.foto{padding:10px}.foto img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.foto figcaption{font:500 12.5px/1.4 "IBM Plex Mono",monospace;color:var(--muted);padding:10px 4px 2px}
+.campo{border-radius:50%;overflow:hidden;border:8px solid var(--salvia);aspect-ratio:1;position:relative;background:var(--tint)}
+.campo img{width:100%;height:100%;object-fit:cover}
+.campo::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),inset 0 0 40px rgba(0,0,0,.25)}
+.mark{background:var(--lugol);color:#0e2621;padding:0 .18em;border-radius:3px;display:inline-block}
+.cards{display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.card{padding:24px}.card h3{margin:14px 0 8px}.card p{color:var(--muted);margin:0}
+.ico{width:52px;height:52px;border-radius:50%;background:var(--tint);display:grid;place-items:center}
+.ico svg{width:30px;height:30px;fill:var(--title)}
+.split{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.sec-head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:36px}
+.sec-head p{margin:0}
+/* início */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .stage{position:relative;padding:20px 40px 30px 0}
+.hero .ficha.foto{}
+.hero .ficha.foto img{aspect-ratio:4/4.3}.hero .ficha.foto figcaption{text-align:right}
+.hero .campo{position:absolute;width:42%;left:-10%;bottom:-6%;z-index:3}
+.hero .verme{position:absolute;right:0;top:-10px;width:56px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .stage{padding:20px 12px 50px 24px}.hero .campo{left:-2%}}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px}
+.nums div{border-top:2px solid #82ae86;padding-top:14px}
+.nums strong{display:block;font:800 clamp(30px,3.4vw,42px)/1 "Bricolage Grotesque",sans-serif;color:#f5f0ea;margin-bottom:8px}
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;align-items:start}
+.gal .ficha:nth-child(odd){}.gal .ficha:nth-child(even){;margin-top:30px}
+.gal img{aspect-ratio:3/4}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* parasitos */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--edge);background:var(--raised);color:var(--ink);font:500 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:#134a3f;color:#f5f0ea;border-color:#134a3f}
+.para{padding:22px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.para:hover{transform:translate(-2px,-2px) rotate(-.6deg)}
+.para i{color:var(--muted);font-size:14.5px}
+.para .pop{font:800 21px/1.15 "Bricolage Grotesque",sans-serif;color:var(--title)}
+.para .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{font:500 12px/1 "IBM Plex Mono",monospace;padding:6px 8px;border-radius:4px;background:var(--tint);color:var(--title)}
+.pill.l{background:#d9a23a;color:#0e2621}
+dialog{max-width:min(680px,92vw);border:3px solid var(--edge);border-radius:10px;padding:0;background:var(--raised);color:var(--ink);box-shadow:10px 10px 0 var(--shadow)}
+dialog::backdrop{background:rgba(9,25,21,.55)}
+.dlg{padding:28px clamp(20px,4vw,36px) 30px}
+.dlg dl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:0;margin:18px 0 0}
+.dlg dt{font:500 12.5px/1.5 "IBM Plex Mono",monospace;color:var(--muted);padding:12px 12px 12px 0;border-top:1.5px dashed var(--line)}
+.dlg dd{margin:0;padding:12px 0;border-top:1.5px dashed var(--line)}
+@media(max-width:520px){.dlg dl{grid-template-columns:minmax(0,1fr)}.dlg dd{border-top:0;padding-top:0}}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--edge);background:var(--raised);color:var(--ink);font-size:22px;cursor:pointer}
+/* quiz */
+.quiz{max-width:760px;padding:clamp(22px,4vw,36px);background:#f5f0ea;color:#0e2621;border-color:#0e2621}
+.quiz h3{color:#134a3f}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opt{min-height:50px;text-align:left;padding:12px 16px;border-radius:6px;border:2px solid #0e2621;background:#fff;color:#0e2621;font:500 16px "IBM Plex Sans",sans-serif;cursor:pointer}
+.opt.ok{background:#e6efe3;border-color:#348568}.opt.no{background:#f6e3c0}
+.fb{min-height:1.5em;color:#134a3f}
+.prog{height:8px;background:#e2ddd4;border-radius:9px;overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;background:#348568;transition:width .3s}
+/* placeholders */
+.todo{border:2px dashed var(--salvia);border-radius:8px;padding:18px 20px;background:var(--tint);color:var(--muted);font-size:15px}
+.todo b{color:var(--title)}
+.pessoa{padding:20px;display:flex;gap:16px;align-items:center}
+.av{width:64px;height:64px;border-radius:50%;flex:none;background:var(--tint);display:grid;place-items:center;font:800 22px "Bricolage Grotesque";color:var(--title)}
+.pessoa p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+footer{background:#0e2621;color:#cfdcd3;padding:48px max(5vw,16px) 36px;font-size:15px}
+footer .wrap{display:grid;gap:28px;grid-template-columns:2fr 1fr 1fr}
+footer a{color:#82ae86}
+@media(max-width:720px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+.wave{display:block;width:100%;height:28px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover{transform:none}}
+</style>
+<style>
+/* Restyle atemporal: sem fita, sem inclinação, sem sombra sólida; filetes finos, muito respiro. */
+.grid-paper{background-image:none}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+h1{font-size:clamp(38px,5.2vw,64px);letter-spacing:-.04em;line-height:1.02}
+.tag{text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--accent)}
+.lede{font-size:clamp(17px,1.5vw,19px);line-height:1.65}
+.ficha{background:transparent;border:0;border-radius:0;box-shadow:none}
+.foto{padding:0}.foto img{border-radius:2px}
+.foto figcaption{font-size:12px;letter-spacing:.06em;padding:12px 0 0;border-top:0}
+.card{padding:28px 0 0;border-top:1px solid var(--line);background:transparent}
+.cards{gap:40px 36px}
+.ico{background:transparent;width:auto;height:auto;place-items:start}
+.ico svg{width:34px;height:34px;fill:var(--accent)}
+.btn{border-width:1.5px;border-radius:999px;padding:0 24px;background:transparent}
+.btn.solid{background:var(--title);color:var(--bg);border-color:var(--title)}
+.btn:hover{transform:none;box-shadow:none;background:var(--tint)}.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+header{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+nav a{font-size:14.5px}nav a[aria-current=page]{background:transparent;box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
+.hero{align-items:start}.hero h1{margin-top:-.08em!important}.hero .stage{padding:0}
+.hero .ficha.foto img{aspect-ratio:4/3.9;object-fit:cover}.hero .stage{width:100%;max-width:500px;justify-self:end}@media(min-width:900px){.hero-t{font-size:clamp(40px,4.1vw,56px)!important}.hero-t span{display:block;white-space:nowrap}}
+.hero .ficha.foto figcaption{text-align:left}
+.gal{gap:20px}.gal .ficha:nth-child(even){margin-top:0}.gal img{aspect-ratio:3/4;object-fit:cover}
+.nums div{border-top:1px solid rgba(245,240,234,.35);padding-top:20px}
+.nums strong{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em}
+.campo{border:1px solid var(--line);box-shadow:none}.campo::after{display:none}
+.para{padding:24px;border:1px solid var(--line);border-radius:4px;background:var(--raised);transition:border-color .2s}
+.para:hover{transform:none;border-color:var(--accent)}
+.pill{background:transparent;border:1px solid var(--line);color:var(--muted);letter-spacing:.06em}
+.pill.l{background:transparent;color:var(--accent);border-color:var(--accent)}
+.chip{border-width:1.5px;border-color:var(--line)}
+.chip[aria-pressed=true]{background:var(--title);border-color:var(--title);color:var(--bg)}
+dialog{border:1px solid var(--line);border-radius:6px;box-shadow:0 24px 60px rgba(9,25,21,.25)}
+.x{border:1px solid var(--line)}
+.dlg dt,.dlg dd{border-top:1px solid var(--line)}
+.quiz{border:0;border-radius:4px;background:#f5f0ea;padding:clamp(26px,4vw,40px)}
+.opt{border:1.5px solid #d6d0c5;border-radius:4px}.opt:hover:not(:disabled){border-color:#348568}
+.todo{border:0;border-left:2px solid var(--salvia);border-radius:0;background:transparent;padding:6px 0 6px 18px}
+.pessoa{padding:24px 0 0;border-top:1px solid var(--line)}
+article.ficha[style*="padding"]{padding:clamp(28px,4vw,48px) 0!important;border-top:1px solid var(--line)}
+#piraja{background:#134a3f!important;padding:clamp(28px,4vw,48px)!important;border-radius:4px}
+input,select,textarea{border-width:1px;border-radius:4px}
+#form{border:1px solid var(--line);border-radius:4px;background:var(--raised)}
+.tag,.foto figcaption,.pill,.dlg dt,.tag[style]{font-family:"IBM Plex Sans",system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+.tag{font-size:14px;font-weight:600}
+.foto figcaption{font-size:14px;font-weight:400;color:var(--muted)}
+.pill{font-size:13px;font-weight:500;padding:5px 10px;border-radius:999px}
+.tag[style*="margin"]{font-weight:400;color:var(--muted)!important}
+.dlg dt{font-size:14px;font-weight:600;color:var(--title)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="verme" viewBox="10 10 225 512"><path fill="currentColor" fill-rule="evenodd" d="M125.4 21.4C104.3 26.5 68.3 58.3 47.7 90 20.8 131.3 13.9 177.1 29.6 209.5c10.4 21.4 27.7 36 73.5 61.8 48.4 27.3 66.6 43.8 73.3 66.6 5.6 19.2-.9 33.4-27.8 61-34.5 35.3-39.6 45.7-33.6 69.4 6 23.5 19.2 37.5 41.4 43.7 14.3 3.9 33.4 2.7 36.7-2.3 2-3.1-4.2-6.9-13.8-8.6-20.8-3.5-33.5-18.5-33.3-39.1.2-12.1 5.6-20.3 24.8-37.2 44.7-39.5 55.5-56.4 55.6-86.3.1-24.4-8.1-44.4-26.1-64.5-9.7-10.9-20.5-18.9-57.3-42.9C109.1 209.1 93.8 188.7 95.2 167.6c1-15.7 8.6-26.2 38.3-52.8 28.9-25.8 39.2-39.6 40.2-53.9 1.9-25.7-22.6-45.8-48.3-39.5M137.7 33.5c-9.9 6.7-10 20.9-.3 25 4.7 2 7.1 1.8 12.3-.7 14.2-6.8 12-26.8-2.9-26.8-4.1 0-6.3.6-9.1 2.5M105 39.7c-13.1 6.7-8.8 29.3 5.4 29.3 17.3 0 18.6-28.1 1.4-30.6-2.1-.4-4.6.1-6.8 1.3m33.1 28.2c-11.3 2.7-15.5 14.9-7.8 22.6 9.2 9.2 26.7 2.6 26.7-10.1 0-8.6-9.4-14.7-18.9-12.5"/></symbol>
+ <symbol id="i-micro" viewBox="0 0 48 48"><path d="M20 4h8v6h-2v14a8 8 0 0 1 8 8h4a10 10 0 0 0-6-9.2V16a14 14 0 0 1 4 26H10v-4h10v-4h-4v-4h4V10h-2V4zm-8 38h28v2H12z"/></symbol>
+ <symbol id="i-ovo" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M24 6c11 0 18 8 18 18s-7 18-18 18S6 34 6 24 13 6 24 6zm-5 12a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm10 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm-6 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+ <symbol id="i-escola" viewBox="0 0 48 48"><path d="M24 6 2 18l22 12 18-9.8V32h4V18zM10 26v8c0 4 6.3 8 14 8s14-4 14-8v-8l-14 7.6z"/></symbol>
+ <symbol id="i-dados" viewBox="0 0 48 48"><path d="M6 40h36v4H6zM9 26h7v12H9zm11-10h7v22h-7zm11 6h7v16h-7zM9 8h30v4H9z"/></symbol>
+ <symbol id="i-animal" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M10 8l6 6h12l6-6 2 12a12 12 0 0 1-2 6v14h-6v-8H20v8h-6V26a12 12 0 0 1-2-6zm8 12a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm12 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></symbol>
+ <symbol id="i-agua" viewBox="0 0 48 48"><path d="M24 4s14 15.6 14 26a14 14 0 0 1-28 0C10 19.6 24 4 24 4z"/></symbol>
+</svg>
+
+<header>
+ <div class="bar">
+  <a class="brand" href="#inicio" aria-label="LaPaHV, início"><img id="logo" src="" alt="" hidden><span class="word">LaPa<b>HV</b></span></a>
+  <button class="btn menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+   <a href="#inicio">Início</a><a href="#laboratorio">O laboratório</a><a href="#pesquisa">Pesquisa</a><a href="#extensao">Extensão</a><a href="#mapa">Mapa</a><a href="#educacao">Educação em saúde</a><a href="#plataformas">Plataformas</a><a href="#equipe">Equipe</a><a href="#contato">Contato</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= INÍCIO ================= -->
+<section data-view="inicio">
+ <!-- 1. O que é e para quem -->
+ <div class="band herofoto">
+  <img class="hf-img" src="img/hero-cmei.jpg" alt="Estudantes do LaPaHV conversam com crianças, de costas, durante uma ação num CMEI de Natal">
+  <div class="hf-txt">
+   <h1 class="hero-t" style="margin:0 0 20px"><span>Parasitologia que sai</span> <span>do laboratório e chega</span> <span>à comunidade</span></h1>
+   <p class="lede">Pesquisamos as parasitoses intestinais (infecções por parasitos que vivem no intestino) em pessoas e animais, e levamos esse conhecimento a creches, escolas e famílias de Natal e Macaíba.</p>
+   <div class="cta"><a class="btn light" href="#contato">Pedir uma visita</a><a class="btn ondark" href="#educacao">Conhecer os parasitos</a></div>
+  </div>
+ </div>
+
+ <!-- 2. A prova -->
+ <div class="band soft">
+  <div class="wrap">
+   <div class="sh"><h2>O que já fizemos</h2><p>Números das ações de extensão nos CMEIs de Natal, de 2022 a 2025.</p></div>
+   <div class="stats">
+    <div class="stat"><strong>6</strong><span>CMEIs de Natal atendidos</span></div>
+    <div class="stat"><strong>600+</strong><span>crianças, além das famílias</span></div>
+    <div class="stat"><strong>100+</strong><span>professores envolvidos</span></div>
+    <div class="stat dark"><strong>2015</strong><span>ano das primeiras ações de prevenção</span></div>
+   </div>
+   <ul class="trust" aria-label="Instituições e registros">
+    <li>Universidade Federal do Rio Grande do Norte</li>
+    <li>Rede Brasileira de Parasitoses Intestinais</li>
+    <li>Pirajá Entero registrado no INPI</li>
+   </ul>
+  </div>
+ </div>
+
+ <!-- 3. Como é na prática -->
+ <div class="band">
+  <div class="wrap">
+   <div class="sh"><h2>Por onde a gente passa</h2><p>Oficinas, caixas táteis e modelos gigantes para ver de perto o que só aparece no microscópio.</p></div>
+   <div class="gal" id="gal" tabindex="0" aria-label="Fotos das ações">
+    <figure class="ficha foto" style="margin:0"><img src="img/oficina-schistosoma.jpg" alt="Professora e estudante mostram um modelo de Schistosoma mansoni em uma sala de aula" loading="lazy"><figcaption>Oficina em sala de aula</figcaption></figure>
+    <figure class="ficha foto" style="margin:0"><img src="img/caixa-cmei.jpg" alt="Estudante ajuda uma criança, de costas, a colocar a mão no Doutor Helmintinho, a caixa tátil azul" loading="lazy"><figcaption>Caixa tátil Doutor Helmintinho no CMEI</figcaption></figure>
+    <figure class="ficha foto" style="margin:0"><img src="img/tenia-gigante.jpg" alt="Estudante segura um modelo didático de tênia em pelúcia" loading="lazy"><figcaption>Modelo didático de tênia</figcaption></figure>
+    <figure class="ficha foto" style="margin:0"><img src="img/microscopio-virtual.jpg" alt="Mão apontando um ovo de Ascaris na tela do microscópio virtual em um tablet" loading="lazy"><figcaption>Microscópio virtual, aumento de 400×</figcaption></figure>
+   </div>
+   <div class="galnav"><button class="rnd" id="gprev" aria-label="Foto anterior">‹</button><button class="rnd" id="gnext" aria-label="Próxima foto">›</button></div>
+  </div>
+ </div>
+ <div class="band forest lensband">
+  <div class="wrap split">
+   <div>
+    <h2 style="margin-bottom:18px">Natal sob o microscópio</h2>
+    <p>Um mapa reúne onde o laboratório levou oficinas, feiras e brincadeiras em cada bairro de Natal e em Macaíba, com os dois projetos de extensão. Passe o cursor ou toque no mapa ao lado para mover a lente.</p>
+    <a class="btn ondark" href="#mapa">Abrir o mapa</a>
+   </div>
+   <div class="lensfig" id="lensfig"><svg id="teaser" aria-hidden="true"></svg></div>
+  </div>
+ </div>
+
+ <!-- 4. Plataformas no celular -->
+ <div class="band soft" id="plataformas">
+  <div class="wrap">
+   <div class="sh"><h2>Nossas plataformas, no seu celular</h2><p>Dois sistemas criados no LaPaHV, um para estudar e outro para analisar exames.</p></div>
+   <div class="pick" role="group" aria-label="Escolher a plataforma">
+    <button class="pill-btn" data-p="0" aria-pressed="true">Enteroparasitos em Foco</button>
+    <button class="pill-btn" data-p="1" aria-pressed="false">Pirajá</button>
+   </div>
+   <div class="plat">
+    <div class="phones" id="phones">
+     <button class="phone" data-p="0" aria-label="Mostrar o Enteroparasitos em Foco"><span class="scrn"><span class="sb"><b>9:41</b><i class="isl"></i><span class="ic"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.4l1.3-1.4A10.9 10.9 0 0 0 8 .3 10.9 10.9 0 0 0 .5 3.2l1.3 1.4A9 9 0 0 1 8 2.2zm0 3.7c1.4 0 2.7.5 3.6 1.4l1.3-1.4A7.1 7.1 0 0 0 8 4a7.1 7.1 0 0 0-4.9 1.9l1.3 1.4c1-.9 2.2-1.4 3.6-1.4zM8 9.6 6 7.5a2.8 2.8 0 0 1 4 0z"/></svg><span class="bat"><i></i></span></span></span><img src="img/tela-entero-painel.jpg" alt="Tela do Enteroparasitos em Foco no celular" data-s="img/tela-entero-painel.jpg|img/tela-entero-laminario.jpg"></span></button>
+     <button class="phone" data-p="1" aria-label="Mostrar o Pirajá"><span class="scrn cream"><span class="sb"><b>9:41</b><i class="isl"></i><span class="ic"><svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="15" height="11" aria-hidden="true"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.4l1.3-1.4A10.9 10.9 0 0 0 8 .3 10.9 10.9 0 0 0 .5 3.2l1.3 1.4A9 9 0 0 1 8 2.2zm0 3.7c1.4 0 2.7.5 3.6 1.4l1.3-1.4A7.1 7.1 0 0 0 8 4a7.1 7.1 0 0 0-4.9 1.9l1.3 1.4c1-.9 2.2-1.4 3.6-1.4zM8 9.6 6 7.5a2.8 2.8 0 0 1 4 0z"/></svg><span class="bat"><i></i></span></span></span><img src="img/tela-piraja-inicio.jpg" alt="Tela do Pirajá no celular" data-s="img/tela-piraja-inicio.jpg|img/tela-piraja-prevalencia.jpg"></span></button>
+    </div>
+    <div class="pinfo" id="pinfo" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+
+ <!-- 5. Como levar o LaPaHV -->
+ <div class="band">
+  <div class="wrap">
+   <div class="sh"><h2>Como levar o LaPaHV até você</h2><p>O que precisa saber antes de escrever para a gente.</p></div>
+   <div class="terms">
+    <div><h3>Para quem</h3><p>CMEIs, escolas públicas, unidades de saúde e grupos de pesquisa.</p></div>
+    <div><h3>Onde</h3><p>Natal e Macaíba, no Rio Grande do Norte.</p></div>
+    <div><h3>O que levamos</h3><p>Oficinas, rodas de conversa, jogos, vídeos e modelos em pelúcia. Nos CMEIs, exame de fezes com autorização dos responsáveis.</p></div>
+    <div><h3>Como pedir</h3><p>Por e-mail, de segunda a sexta, das 8h às 17h30. Conte a idade das turmas e o número de alunos.</p></div>
+   </div>
+   <p class="todo" style="margin-top:28px"><b>A confirmar:</b> se a visita tem algum custo para a escola e com quanta antecedência pedir.</p>
+  </div>
+ </div>
+
+ <!-- 6. Dúvidas comuns -->
+ <div class="band soft">
+  <div class="wrap narrow">
+   <div class="sh"><h2>Dúvidas comuns</h2><p>As perguntas que famílias e escolas mais fazem.</p></div>
+   <div class="faq">
+    <details><summary>O exame das crianças é pago?</summary><p>Não. Nas ações nos CMEIs, o exame parasitológico de fezes é gratuito e só é feito com a autorização assinada pelos responsáveis.</p></details>
+    <details><summary>Como a família recebe o resultado?</summary><p>Cada família recebe o laudo em mãos. Se houver parasitos, o tratamento deve ser orientado por um profissional de saúde.</p></details>
+    <details><summary>O nome da escola aparece no site ou nos artigos?</summary><p>Não. Os resultados aparecem somados por região de Natal ou por município, nunca por escola ou por criança.</p></details>
+    <details><summary>Preciso de internet para usar o Enteroparasitos em Foco?</summary><p>Só na primeira visita. Depois ele pode ser instalado no celular como aplicativo e abre sem internet.</p></details>
+    <details><summary>Os dados que envio ao Pirajá saem do meu computador?</summary><p>Não. A planilha é lida e analisada no seu próprio navegador e nada é enviado a um servidor.</p></details>
+   </div>
+  </div>
+ </div>
+
+ <!-- 7. Quem está por trás -->
+ <div class="band">
+  <div class="wrap split">
+   <figure class="ficha foto" style="margin:0"><img src="img/equipe.jpg" alt="Equipe do LaPaHV sorrindo atrás de uma mesa com modelos de parasitos e uma faixa sobre parasitologia" loading="lazy"><figcaption>Equipe LaPaHV numa feira da UFRN</figcaption></figure>
+   <div>
+    <h2 style="margin-bottom:16px">Quem está por trás</h2>
+    <p>O LaPaHV faz parte do Departamento de Microbiologia e Parasitologia da UFRN e é coordenado pela Profa. Lilian Giotto Zaros e pelo Prof. Henrique Rocha de Medeiros. Quem vai às escolas são estudantes de Ciências Biológicas, Farmácia, Biomedicina e Zootecnia, e mestrandas em Biologia Parasitária.</p>
+    <a class="btn" href="#equipe">Conhecer a equipe</a>
+   </div>
+  </div>
+ </div>
+
+ <!-- 8. Contato -->
+ <div class="band forest">
+  <div class="wrap sh" style="margin:0 auto">
+   <h2>Quer o LaPaHV na sua escola?</h2>
+   <p>Escreva para <a href="mailto:lapahv.ufrn@gmail.com" style="color:#f5f0ea">lapahv.ufrn@gmail.com</a> ou use o formulário de contato.</p>
+   <a class="btn light" href="#contato" style="margin-top:22px">Pedir uma visita</a>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LABORATÓRIO ================= -->
+<section data-view="laboratorio" hidden>
+ <div class="band grid-paper">
+  <div class="wrap split" style="align-items:start">
+   <div>
+    <span class="tag">O laboratório</span>
+    <h1 style="margin:12px 0 20px">Saúde humana e veterinária no mesmo microscópio</h1>
+    <p class="lede">O LaPaHV, Laboratório de Parasitologia Humana e Veterinária, faz parte do Departamento de Microbiologia e Parasitologia do Centro de Biociências da Universidade Federal do Rio Grande do Norte (UFRN), em Natal, e é coordenado pela Profa. Lilian Giotto Zaros e pelo Prof. Henrique Rocha de Medeiros. O laboratório nasceu em 2012 e, em 2022, deu origem ao LaPaHV, que continua as ações de educação em saúde realizadas desde 2015. Estudamos, diagnosticamos e ensinamos sobre as parasitoses intestinais olhando ao mesmo tempo para pessoas, animais e o ambiente que compartilham, a visão chamada Uma Só Saúde, já que muitos parasitos passam de animais para pessoas (e vice-versa) pelo solo, pela água e pelos alimentos.</p>
+    <blockquote class="mission">Unindo pesquisa e extensão para levar à comunidade o conhecimento construído na universidade.</blockquote>
+   </div>
+   <figure class="ficha foto" style="margin:0"><img src="img/tubo-amostra.jpg" alt="Visitante segura um tubo de amostra rotulado do laboratório" style="aspect-ratio:4/4.4"><figcaption>Ação realizada no CB de Portas Abertas, 2026</figcaption></figure>
+  </div>
+ </div>
+ <div class="band">
+  <div class="wrap">
+   <h2 style="margin-bottom:32px">O que fazemos</h2>
+   <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+    <article class="ficha card"><div class="ico"><svg><use href="#i-dados"/></svg></div><h3>Pesquisa</h3><p>Estudos epidemiológicos sobre as parasitoses intestinais em Natal: quem se infecta, onde e por quê, cruzando os resultados dos exames com condições socioambientais.</p><p style="margin-top:12px"><a href="#pesquisa">Ver os projetos de pesquisa</a></p></article>
+    <article class="ficha card"><div class="ico"><svg><use href="#i-escola"/></svg></div><h3>Extensão</h3><p>Desde 2015, ações de prevenção em CMEIs e escolas públicas de Natal e Macaíba, com oficinas, rodas de conversa e exame parasitológico gratuito para as crianças. Quem conduz são estudantes da graduação e da pós-graduação.</p><p style="margin-top:12px"><a href="#extensao">Ver as ações de extensão</a></p></article>
+    <article class="ficha card"><div class="ico"><svg><use href="#i-ovo"/></svg></div><h3>Produção de materiais didáticos</h3><p>Modelos em pelúcia, jogos, vídeos e materiais acessíveis para estudantes com deficiência auditiva ou visual, em processo de registro de propriedade intelectual.</p><p style="margin-top:12px"><a href="#educacao">Ver os materiais</a></p></article>
+    <article class="ficha card"><div class="ico"><svg><use href="#i-micro"/></svg></div><h3>Sites e plataformas</h3><p>O <a href="https://piraja.pages.dev/" target="_blank" rel="noopener">Pirajá</a> transforma planilhas de exames parasitológicos em relatórios epidemiológicos, com prevalências, mapas e comparação entre métodos. O <a href="https://enteroparasitos-em-foco.pages.dev/" target="_blank" rel="noopener">Enteroparasitos em Foco</a> é um site de estudo para a graduação, com oito módulos, uma bancada de exame de fezes e um microscópio virtual com 22 lâminas.</p></article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= PESQUISA ================= -->
+<section data-view="pesquisa" hidden>
+ <div class="band grid-paper">
+  <div class="wrap">
+   <span class="tag">Pesquisa</span>
+   <h1 style="margin:12px 0 18px">Projetos em andamento</h1>
+   <p class="lede">Dois estudos olham para as parasitoses intestinais em Natal por ângulos que se completam: a cidade inteira, a partir dos exames da rede municipal, e as crianças da educação infantil, de perto.</p>
+  </div>
+ </div>
+ <div class="band" style="padding-top:0">
+  <div class="wrap" style="display:grid;gap:40px">
+   <article class="ficha" style="padding:clamp(22px,4vw,40px)"><div class="split" style="align-items:start">
+    <div><span class="pill l">Natal · 2018 a 2025</span><h2 style="margin:16px 0 14px">Onde e em quem as parasitoses aparecem em Natal</h2>
+    <p>Um levantamento dos laudos de exames parasitológicos de fezes feitos pelo Laboratório Municipal de Natal entre 2018 e 2025. O objetivo é medir a prevalência das parasitoses intestinais na cidade, mapear onde elas se concentram e traçar o perfil epidemiológico e socioambiental de quem se infecta.</p>
+    <p>Ainda faltam dados atualizados sobre essas infecções em nível local. O estudo quer preencher essa lacuna e apoiar o planejamento de vigilância, prevenção e controle no Rio Grande do Norte.</p>
+    <a class="btn" href="#mapa">Ver o protótipo do mapa</a></div>
+    <dl class="facts">
+     <dt>Desenho</dt><dd>Estudo transversal e documental, de abordagem quantitativa</dd>
+     <dt>Dados de cada laudo</dt><dd>Resultado do exame, espécie do parasito, sexo, idade, método diagnóstico e dados socioambientais</dd>
+     <dt>Análise</dt><dd>Estatística descritiva e inferencial, no software R</dd>
+    </dl>
+   </div></article>
+   <article class="ficha" style="padding:clamp(22px,4vw,40px)"><div class="split" style="align-items:start">
+    <div><span class="pill l">Educação infantil · Natal</span><h2 style="margin:16px 0 14px">Parasitos intestinais em pré-escolares</h2>
+    <p>Avaliamos a frequência de parasitos intestinais em crianças em idade pré-escolar de três Centros Municipais de Educação Infantil (CMEIs) de Natal e investigamos sua relação com as condições socioeconômicas das famílias e o ambiente ao redor da escola.</p>
+    <p>Com autorização assinada pelos responsáveis, coletamos dados socioeconômicos, peso e altura, e amostras de fezes, da região perianal e de debaixo das unhas. Os resultados são entregues às famílias, e a pesquisa caminha junto com ações de educação em saúde para professores, equipe escolar, pais e vizinhança.</p>
+    <dl class="facts">
+     <dt>Participantes</dt><dd>200 crianças em idade pré-escolar</dd>
+     <dt>Amostras</dt><dd>Fezes, região perianal e região subungueal (debaixo das unhas)</dd>
+     <dt>Análise</dt><dd>Estatística descritiva e inferencial, relacionando parasitos a fatores socioambientais</dd>
+    </dl></div>
+    <figure class="ficha foto" style="margin:0"><img src="img/cmei-roda.jpg" alt="Crianças sentadas no chão de um CMEI, com rostos desfocados, assistem a uma atividade" style="aspect-ratio:4/4.2" loading="lazy"><figcaption>Atividade de educação em saúde num CMEI</figcaption></figure>
+   </div></article>
+   <article class="ficha" style="padding:clamp(22px,4vw,40px);background:#134a3f;color:#f5f0ea;border-color:#0e2621" id="piraja"><div class="split">
+    <div><span class="pill" style="background:#82ae86;color:#0e2621">Ciência de dados</span><h2 style="margin:16px 0 14px;color:#f5f0ea">Pirajá: exames que viram vigilância</h2>
+    <p style="color:#dfe8df">O Pirajá é o painel de análise epidemiológica do LaPaHV. Ele transforma a planilha de uma coleta de exames parasitológicos em relatório, direto no navegador: os dados não são enviados a nenhum servidor. O módulo Pirajá Entero é registrado no INPI.</p>
+    <a class="btn ondark" href="https://piraja.pages.dev/" target="_blank" rel="noopener">Abrir o Pirajá</a>
+    <div class="todo" style="color:#cfdcd3;border-color:#82ae86;margin-top:22px"><b style="color:#f5f0ea">A completar:</b> número do registro no INPI.</div></div>
+    <dl class="facts onforest">
+     <dt>Prevalência</dt><dd>Por paciente, com intervalo de confiança de 95%</dd>
+     <dt>Métodos</dt><dd>Comparação entre técnicas de exame de fezes e de lâmina (swab)</dd>
+     <dt>Clínica</dt><dd>Classificação dos parasitos em patogênicos ou comensais, ajustável</dd>
+     <dt>Território</dt><dd>Mapas de prevalência por área</dd>
+     <dt>Relatórios</dt><dd>Exportação em PDF e Excel, a partir de um modelo de planilha</dd>
+    </dl>
+   </div></article>
+   <article class="ficha card"><h3 style="margin-top:0">Rede Brasileira de Parasitoses Intestinais (Rebrapi)</h3><p>O LaPaHV integra a Rebrapi, rede que reúne pesquisadores de todo o país dedicados às parasitoses intestinais.</p></article>
+  </div>
+ </div>
+</section>
+
+<!-- ================= EXTENSÃO ================= -->
+<section data-view="extensao" hidden>
+ <div class="band grid-paper">
+  <div class="wrap split">
+   <div>
+    <span class="tag">Extensão</span>
+    <h1 style="margin:12px 0 20px">Aprender explorando (e com uma tênia de pelúcia)</h1>
+    <p class="lede">Desde 2015, levamos a prevenção das parasitoses para CMEIs e escolas com oficinas, rodas de conversa, vídeos, jogos e modelos para explorar de perto. Os estudantes da UFRN aprendem ensinando.</p>
+   </div>
+   <figure class="ficha foto" style="margin:0"><img src="img/caixa-tatil.jpg" alt="Estudantes conversam com visitantes ao lado do Doutor Helmintinho, a caixa tátil azul com olhos e boca e de um microscópio" style="aspect-ratio:4/4"><figcaption>Mesa de extensão numa feira da UFRN</figcaption></figure>
+  </div>
+ </div>
+ <div class="band forest" style="padding-block:clamp(40px,5vw,64px)">
+  <div class="wrap nums">
+   <div><strong>Desde 2015</strong>ações de prevenção de parasitoses humanas, primeiro pelo Laboratório de Helmintologia e, desde 2022, pelo LaPaHV</div>
+   <div><strong>6 CMEIs</strong>de Natal atendidos entre 2022 e 2025</div>
+   <div><strong>Mais de 600</strong>crianças, além de suas famílias</div>
+   <div><strong>Mais de 100</strong>professores envolvidos</div>
+  </div>
+ </div>
+ <div class="band">
+  <div class="wrap" style="display:grid;gap:40px">
+   <article class="ficha" style="padding:clamp(22px,4vw,40px)"><div class="split" style="align-items:start">
+    <div><span class="pill l">Educação infantil · Natal</span><h2 style="margin:16px 0 14px">Prevenção que começa no CMEI</h2>
+    <p>Oficinas, rodas de conversa, vídeos e brincadeiras adaptadas para crianças pequenas, sobre as principais parasitoses e os hábitos de higiene que as evitam. As famílias e os professores participam junto.</p>
+    <p>Com o consentimento dos responsáveis, as crianças fazem exame parasitológico de fezes gratuito, e cada família recebe o laudo em mãos. Em 2026, as ações chegam a dois CMEIs do bairro Felipe Camarão.</p></div>
+    <figure class="ficha foto" style="margin:0"><img src="img/caixa-cmei.jpg" alt="Estudante ajuda uma criança, de costas, a colocar a mão no Doutor Helmintinho, a caixa tátil azul" style="aspect-ratio:4/3.6" loading="lazy"><figcaption>Caixa tátil Doutor Helmintinho num CMEI</figcaption></figure>
+   </div></article>
+   <article class="ficha" style="padding:clamp(22px,4vw,40px)"><div class="split" style="align-items:start">
+    <div><span class="pill l">Escolas públicas · desde 2020</span><h2 style="margin:16px 0 14px">Parasitologia para a Educação Básica</h2>
+    <p>O projeto começou em 2020 nas escolas públicas de Macaíba, falando das parasitoses que atingem pessoas e animais domésticos, de cães e gatos a bois, ovelhas e cabras. O tema também cai no ENEM.</p>
+    <p>Ao longo das edições, a equipe criou vídeos, jogos didáticos e modelos físicos, hoje em processo de registro de propriedade intelectual. Como os alunos mostravam saber pouco sobre saneamento e tratamento da água, o foco cresceu: agora o projeto desenvolve materiais acessíveis para estudantes com necessidades educacionais específicas, incluindo pessoas com deficiência auditiva ou visual.</p></div>
+    <figure class="ficha foto" style="margin:0"><img src="img/oficina-schistosoma.jpg" alt="Professora e estudante mostram um modelo de Schistosoma mansoni em uma sala de aula" style="aspect-ratio:4/3.6" loading="lazy"><figcaption>Oficina com modelo de Schistosoma mansoni</figcaption></figure>
+   </div></article>
+   <div>
+    <h2 style="margin:12px 0 28px">O que levamos para a sala</h2>
+    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))">
+     <article class="ficha card"><img src="img/modelos-pelucia.jpg" alt="Modelos em pelúcia de ovo de Ascaris e de tênia" style="border-radius:4px;aspect-ratio:4/3;object-fit:cover" loading="lazy"><h3>Modelos em pelúcia</h3><p>Ovos e vermes ampliados para dar escala ao que só se vê no microscópio. O ovo de <i>Ascaris</i> mostra a casca mamilonada que usamos no diagnóstico.</p></article>
+     <article class="ficha card"><img src="img/tenia-gigante.jpg" alt="Estudante segura um modelo didático de tênia em pelúcia" style="border-radius:4px;aspect-ratio:4/3;object-fit:cover" loading="lazy"><h3>Modelo didático de tênia</h3><p>Uma tênia de pelúcia, com os segmentos do corpo (proglotes), para conversar sobre teníase e sobre por que a carne malcozida importa.</p></article>
+     <article class="ficha card"><img src="img/microscopio-virtual.jpg" alt="Tela do microscópio virtual mostrando um ovo de Ascaris" style="border-radius:4px;aspect-ratio:4/3;object-fit:cover" loading="lazy"><h3>Microscópio virtual</h3><p>O Laminário do Enteroparasitos em Foco: 22 lâminas com controle de luz, foco e preparações (salina, Lugol, Kato-Katz) para explorar ovos e cistos sem precisar de laboratório.</p><p style="margin-top:12px"><a href="https://enteroparasitos-em-foco.pages.dev/" target="_blank" rel="noopener">Abrir o Laminário</a></p></article>
+    </div>
+   </div>
+   <p class="lede" style="margin:0">Quem conduz as ações são estudantes de Ciências Biológicas (presencial e a distância), Farmácia, Biomedicina e Zootecnia, e da pós-graduação em Biologia Parasitária, que aplicam na prática o que veem nas disciplinas de parasitologia, epidemiologia e saúde ambiental.</p>
+   <p style="margin:0">Escolas e CMEIs podem pedir uma visita pelo e-mail <a href="mailto:lapahv.ufrn@gmail.com">lapahv.ufrn@gmail.com</a>.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= EDUCAÇÃO ================= -->
+<section data-view="educacao" hidden>
+ <div class="band grid-paper">
+  <div class="wrap split">
+   <div>
+    <span class="tag">Educação em saúde</span>
+    <h1 style="margin:12px 0 20px">Quem pode estar morando no seu intestino?</h1>
+    <p class="lede">Fichas rápidas sobre os parasitos intestinais mais comuns no Brasil, escritas para famílias, professores e agentes de saúde. Toque em uma ficha para ver a forma infectante, o mecanismo de transmissão, as manifestações clínicas, o diagnóstico e a profilaxia.</p>
+   </div>
+   <figure class="ficha foto" style="margin:0"><img src="img/modelos-pelucia.jpg" alt="Modelos didáticos em pelúcia de ovo de Ascaris e de tênia, ao lado de frascos de coleta"><figcaption>Modelos didáticos usados nas ações de extensão</figcaption></figure>
+  </div>
+ </div>
+ <div class="band">
+  <div class="wrap">
+   <div class="filters" role="group" aria-label="Filtrar parasitos">
+    <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
+    <button class="chip" data-f="Protozoário" aria-pressed="false">Protozoários</button>
+    <button class="chip" data-f="Helminto" aria-pressed="false">Helmintos</button>
+    <button class="chip" data-f="oral" aria-pressed="false">Via oral</button>
+    <button class="chip" data-f="cutanea" aria-pressed="false">Via cutânea</button>
+   </div>
+   <div class="cards" id="fichas"></div>
+   <p class="tag" style="margin-top:28px">Fontes: Neves, Parasitologia Humana; Ministério da Saúde; OMS. As fichas não substituem a consulta. Na dúvida, procure a unidade de saúde.</p>
+  </div>
+ </div>
+ <div class="band sage">
+  <div class="wrap split" style="align-items:start">
+   <div>
+    <h2 style="margin-bottom:16px">Medidas de profilaxia</h2>
+    <ul style="margin:0;padding-left:1.2em;font-size:17px;line-height:1.9">
+     <li>Lave as mãos com água e sabão antes de comer e depois de usar o banheiro.</li>
+     <li>Beba água filtrada ou fervida.</li>
+     <li>Lave bem frutas e verduras, deixando de molho em água com hipoclorito.</li>
+     <li>Use calçados em terra, areia e quintal, para evitar a infecção por via cutânea.</li>
+     <li>Mantenha as unhas curtas e limpas.</li>
+     <li>Coma carne suína e bovina bem cozida e com inspeção sanitária.</li>
+     <li>Vermifugue os animais de estimação e recolha as fezes deles.</li>
+    </ul>
+   </div>
+   <div class="ficha quiz" id="quiz"></div>
+  </div>
+ </div>
+ <div class="band forest">
+  <div class="wrap split">
+   <div>
+    <h2 style="margin-bottom:18px">Enteroparasitos em Foco</h2>
+    <p>Para quem quer ir além das fichas: um site de estudo feito pelo LaPaHV para a graduação, com oito módulos (fundamentos, protozoários, nematoides, cestódeos, esquistossomose, diagnóstico laboratorial, imunologia e epidemiologia), uma bancada de exame parasitológico de fezes e o Laminário, um microscópio virtual com 22 lâminas.</p>
+    <p>Funciona como aplicativo no celular e abre sem internet depois da primeira visita.</p>
+    <a class="btn ondark" href="https://enteroparasitos-em-foco.pages.dev/" target="_blank" rel="noopener">Abrir o Enteroparasitos em Foco</a>
+   </div>
+   <figure class="ficha foto" style="margin:0"><img src="img/microscopio-virtual.jpg" alt="Mão apontando um ovo de Ascaris no Laminário, em um tablet" style="aspect-ratio:4/3.4" loading="lazy"><figcaption style="color:#cfdcd3">O Laminário numa feira da UFRN</figcaption></figure>
+  </div>
+ </div>
+ <div class="band">
+  <div class="wrap">
+   <h2 style="margin-bottom:28px">Materiais para baixar</h2>
+   <div class="cards">
+    <article class="ficha card"><span class="pill l">Em breve</span><h3>Cartilha para famílias</h3><p>Prevenção explicada em linguagem simples, para entregar nas reuniões de pais.</p></article>
+    <article class="ficha card"><span class="pill l">Em breve</span><h3>Atividades para professores</h3><p>Jogos e desenhos para a educação infantil e o ensino fundamental.</p></article>
+    <article class="ficha card"><span class="pill l">Em breve</span><h3>Carrosséis do Instagram</h3><p>Os posts do LaPaHV reunidos em um só lugar, para consultar e compartilhar.</p></article>
+   </div>
+  </div>
+ </div>
+ <dialog id="dlg" aria-labelledby="dt"><button class="x" id="fechar" aria-label="Fechar">×</button><div class="dlg" id="dbody"></div></dialog>
+</section>
+
+<!-- ================= MAPA ================= -->
+<section data-view="mapa" hidden>
+ <div class="band" style="padding-bottom:28px">
+  <div class="wrap">
+   <span class="tag">Mapa</span>
+   <h1 style="margin:12px 0 18px">Natal e Macaíba sob o microscópio</h1>
+   <p class="lede">Arraste a lente pela cidade para ver os bairros de perto. Os marcadores mostram onde os dois projetos de extensão do LaPaHV estiveram. Toque num bairro ou numa ação para ver os detalhes.</p>
+   <p class="m-flag">Protótipo: os locais das ações são exemplos, só para mostrar como o mapa funciona. Os resultados da pesquisa entram quando forem publicados.</p>
+  </div>
+ </div>
+ <div class="band" style="padding-top:0">
+  <div class="wrap">
+   <div class="m-bar-top">
+    <div class="m-field"><span>Projetos de extensão</span><div id="m-tipos" class="m-chips"><button data-t="ensinar" aria-pressed="true">Ensinar e Aprender</button><button data-t="ciencia" aria-pressed="true">Ciência e Prevenção</button><button data-t="evento" aria-pressed="true">Eventos e feiras</button></div></div>
+   </div>
+   <div class="m-app">
+    <div class="m-stage">
+     <svg id="mp" role="img" aria-label="Mapa dos bairros de Natal e de Macaíba com as ações de extensão do LaPaHV"></svg>
+     <div class="m-tools"><button id="m-mais" aria-label="Aproximar">+</button><button id="m-menos" aria-label="Afastar">−</button></div>
+     <div class="m-views"><button id="m-natal" class="btn">Natal</button><button id="m-tudo" class="btn">Natal e Macaíba</button><button id="m-tour" class="btn solid">Fazer o percurso</button></div>
+     <div id="m-tourbox" class="m-tourbox" hidden></div>
+    </div>
+    <aside class="m-side">
+     <div id="m-panel" class="m-panel" aria-live="polite"><p>Carregando o mapa…</p></div>
+     <div class="m-foot">
+      <label class="m-switch"><input type="checkbox" id="m-rev"> Mostrar os bairros no mapa todo</label>
+      <p class="m-kicker" style="margin:18px 0 8px">Legenda</p>
+      <div id="m-legend" class="m-legend"></div>
+     </div>
+    </aside>
+   </div>
+   <p class="m-note" style="margin-top:18px">Quando os resultados da pesquisa entrarem no mapa, eles aparecerão somados por bairro, nunca por escola, CMEI ou criança, e bairros com poucos exames ficarão de fora para que nenhuma família possa ser identificada. Limites dos bairros: malhas do Pirajá, a partir do IBGE.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= EQUIPE ================= -->
+<section data-view="equipe" hidden>
+ <div class="band grid-paper">
+  <div class="wrap split">
+   <div>
+    <span class="tag">Equipe</span>
+    <h1 style="margin:12px 0 20px">Gente que gosta de verme (no microscópio)</h1>
+    <p class="lede">Docentes, mestrandas em Biologia Parasitária, estudantes de Ciências Biológicas e Farmácia em iniciação científica e extensão, e colaboradores da área da saúde.</p>
+   </div>
+   <figure class="ficha foto" style="margin:0"><img src="img/equipe.jpg" alt="Equipe do LaPaHV" style="aspect-ratio:4/3.2;object-position:50% 40%"><figcaption>Equipe 2026</figcaption></figure>
+  </div>
+ </div>
+ <div class="band">
+  <div class="wrap">
+   <h3 style="margin-bottom:18px">Coordenação</h3>
+   <div class="cards" id="eq-coord" style="margin-bottom:44px"></div>
+   <h3 style="margin-bottom:18px">Estudantes</h3>
+   <div class="cards" id="eq-est"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= ADMINISTRAÇÃO ================= -->
+<section data-view="admin" hidden>
+ <div class="band soft">
+  <div class="wrap narrow"><p class="lp-note">Carregando…</p></div>
+ </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section data-view="contato" hidden>
+ <div class="band grid-paper">
+  <div class="wrap split" style="align-items:start">
+   <div>
+    <span class="tag">Contato</span>
+    <h1 style="margin:12px 0 20px">Quer o LaPaHV na sua escola?</h1>
+    <p class="lede">Escolas, CMEIs, unidades de saúde e pesquisadores podem falar com a gente para visitas, parcerias e colaborações. Para pedir uma visita, mande um e-mail.</p>
+    <dl class="facts" style="margin-top:22px">
+     <dt>E-mail</dt><dd><a href="mailto:lapahv.ufrn@gmail.com">lapahv.ufrn@gmail.com</a></dd>
+     <dt>Instagram</dt><dd><a href="https://www.instagram.com/lapahv_/" target="_blank" rel="noopener">@lapahv_</a></dd>
+     <dt>Endereço</dt><dd>Centro de Biociências, UFRN, Campus Central, Natal-RN</dd>
+     <dt>Atendimento</dt><dd>Segunda a sexta, das 8h às 17h30</dd>
+    </dl>
+   </div>
+   <form class="ficha" id="form" style="padding:clamp(22px,4vw,32px);display:grid;gap:16px">
+    <h3>Escreva sua mensagem</h3>
+    <label>Nome<input required name="nome" autocomplete="name"></label>
+    <label>Instituição<input name="inst"></label>
+    <label>Assunto<select name="assunto"><option>Visita a escola ou CMEI</option><option>Parceria de pesquisa</option><option>Exame ou diagnóstico</option><option>Outro</option></select></label>
+    <label>Mensagem<textarea required name="msg" rows="4"></textarea></label>
+    <button class="btn solid" type="submit">Preparar mensagem</button>
+    <p id="fout" class="small" style="margin:0;color:var(--muted)" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><span class="word" style="color:#f5f0ea">LaPa<b style="color:#82ae86">HV</b></span><p style="margin-top:12px">Laboratório de Parasitologia Humana e Veterinária<br>Departamento de Microbiologia e Parasitologia<br>Centro de Biociências · UFRN · Natal-RN<br><a href="mailto:lapahv.ufrn@gmail.com">lapahv.ufrn@gmail.com</a></p></div>
+  <div><strong style="color:#f5f0ea">Navegue</strong><br><a href="#pesquisa">Pesquisa</a><br><a href="#extensao">Extensão</a><br><a href="#educacao">Educação em saúde</a></div>
+  <div><strong style="color:#f5f0ea">Plataformas e redes</strong><br><a href="https://www.instagram.com/lapahv_/" target="_blank" rel="noopener">Instagram @lapahv_</a><br><a href="https://piraja.pages.dev/" target="_blank" rel="noopener">Pirajá</a><br><a href="https://enteroparasitos-em-foco.pages.dev/" target="_blank" rel="noopener">Enteroparasitos em Foco</a><br><a href="#admin">Área administrativa</a></div>
+ </div>
+</footer>
+
+<script src="mapa.js"></script>
+<script>
+{
+const P=[
+ {d:'Ascaridíase',np:'lombriga',s:'Ascaris lumbricoides',g:'Helminto',cls:'Nematódeo',v:['oral'],o:'Parasita o intestino delgado. Ciclo monoxênico, com migração larvar pelos pulmões (ciclo de Loss).',fi:'Ovo embrionado (contendo a larva infectante), que amadurece no solo.',t:'Via oral: ingestão de ovos embrionados presentes em água, alimentos crus mal lavados ou mãos contaminadas com terra.',c:'Fase larvar: tosse e febre (síndrome de Loeffler). Fase intestinal: dor abdominal, náuseas e perda de apetite; em infecções maciças, desnutrição e obstrução intestinal.',dx:'Exame parasitológico de fezes (sedimentação espontânea, Kato-Katz).',p:'Saneamento básico, higiene das mãos, lavagem adequada de frutas e verduras e água tratada.'},
+ {d:'Enterobíase',np:'oxiúro',s:'Enterobius vermicularis',g:'Helminto',cls:'Nematódeo',v:['oral'],o:'Parasita o intestino grosso. As fêmeas migram à noite para a região perianal, onde fazem a postura.',fi:'Ovo embrionado, infectante poucas horas após a postura.',t:'Via oral: heteroinfecção (ovos em mãos, roupas, brinquedos e poeira), autoinfecção externa (ânus, mão, boca) e retroinfecção (larvas que eclodem na região perianal e voltam ao intestino).',c:'Prurido anal, sobretudo noturno, sono agitado e irritabilidade.',dx:'Método da fita adesiva (Graham) na região perianal, pela manhã. O exame de fezes comum raramente encontra os ovos.',p:'Unhas curtas, higiene das mãos, troca e lavagem das roupas de cama e tratamento simultâneo de todos os contactantes.'},
+ {d:'Giardíase',np:'giárdia',s:'Giardia duodenalis',g:'Protozoário',cls:'Protozoário flagelado',v:['oral'],o:'O trofozoíto se adere à mucosa do intestino delgado pelo disco ventral.',fi:'Cisto.',t:'Via oral (fecal-oral): ingestão de cistos em água e alimentos contaminados ou por contato pessoa a pessoa, comum em creches.',c:'Pode ser assintomática. Diarreia, esteatorreia, distensão abdominal e síndrome de má absorção, com prejuízo ao crescimento infantil.',dx:'Exame parasitológico de fezes por centrífugo-flutuação (Faust), em amostras seriadas.',p:'Água filtrada ou fervida, higiene das mãos e cuidado na troca de fraldas.'},
+ {d:'Amebíase',np:'ameba',s:'Entamoeba histolytica',g:'Protozoário',cls:'Protozoário (ameba)',v:['oral'],o:'Parasita o intestino grosso e pode invadir a mucosa. Morfologicamente idêntica à E. dispar, não patogênica.',fi:'Cisto maduro (tetranucleado).',t:'Via oral: ingestão de cistos maduros em água ou alimentos contaminados com fezes.',c:'A maioria das infecções é assintomática. Colite amebiana com disenteria (fezes com muco e sangue) e, mais raramente, abscesso hepático.',dx:'Exame parasitológico de fezes. Ao microscópio, o resultado é dado como complexo E. histolytica/E. dispar.',p:'Saneamento básico, água tratada e lavagem de frutas e verduras.'},
+ {d:'Ancilostomíase',np:'amarelão',s:'Ancylostoma duodenale e Necator americanus',g:'Helminto',cls:'Nematódeos',v:['cutanea','oral'],o:'Os adultos se fixam à mucosa do intestino delgado e são hematófagos.',fi:'Larva filarioide (L3), que se desenvolve no solo.',t:'Via cutânea: penetração ativa da larva filarioide pela pele, geralmente dos pés descalços. A. duodenale também infecta por via oral.',c:'Dermatite no local de penetração, anemia ferropriva, palidez e astenia.',dx:'Exame parasitológico de fezes (sedimentação espontânea, flutuação de Willis, Kato-Katz). Coprocultura para diferenciar as espécies.',p:'Uso de calçados, saneamento básico e não evacuar no solo.'},
+ {d:'Tricuríase',np:'tricuro',s:'Trichuris trichiura',g:'Helminto',cls:'Nematódeo',v:['oral'],o:'Parasita o intestino grosso. O ovo tem forma de barril, com tampões mucoides nos polos.',fi:'Ovo embrionado, que amadurece no solo.',t:'Via oral: ingestão de ovos embrionados por mãos contaminadas com terra, água ou alimentos.',c:'Em infecções intensas: disenteria, anemia e, em crianças, prolapso retal.',dx:'Exame parasitológico de fezes (sedimentação espontânea, Kato-Katz).',p:'Saneamento básico, higiene das mãos e lavagem dos alimentos.'},
+ {d:'Estrongiloidíase',np:'estrongiloide',s:'Strongyloides stercoralis',g:'Helminto',cls:'Nematódeo',v:['cutanea'],o:'As fêmeas parasitas vivem na mucosa do intestino delgado. Capaz de autoinfecção, o que mantém a infecção por décadas.',fi:'Larva filarioide (L3).',t:'Via cutânea: penetração ativa da larva filarioide pela pele. Também autoinfecção interna e externa.',c:'Dermatite, sintomas pulmonares, dor abdominal e diarreia. Em imunossuprimidos (uso de corticoides, HTLV-1), pode haver hiperinfecção e disseminação graves.',dx:'Métodos de Baermann-Moraes ou Rugai, que recuperam larvas nas fezes.',p:'Uso de calçados, saneamento e investigação antes de terapias imunossupressoras.'},
+ {d:'Teníase e cisticercose',np:'solitária',s:'Taenia solium e Taenia saginata',g:'Helminto',cls:'Cestódeos',v:['oral'],o:'O verme adulto vive no intestino delgado e pode medir vários metros.',fi:'Teníase: cisticerco na carne. Cisticercose: ovo de T. solium.',t:'Via oral. Teníase: ingestão de carne suína (T. solium) ou bovina (T. saginata) crua ou malcozida com cisticercos. Cisticercose humana: ingestão de ovos de T. solium em água, alimentos ou mãos contaminadas.',c:'Teníase: geralmente poucos sintomas, com eliminação de proglotes. Neurocisticercose: crises convulsivas e outras alterações neurológicas.',dx:'Tamisação de proglotes nas fezes e fita adesiva (Graham). Neurocisticercose: exames de imagem.',p:'Inspeção sanitária e cozimento adequado das carnes, saneamento e higiene das mãos e dos alimentos.'},
+ {d:'Esquistossomose mansônica',np:'barriga d\'água',s:'Schistosoma mansoni',g:'Helminto',cls:'Trematódeo',v:['cutanea'],o:'Os adultos vivem no sistema porta-hepático. O caramujo Biomphalaria é o hospedeiro intermediário.',fi:'Cercária, liberada pelo caramujo na água doce.',t:'Via cutânea: penetração ativa da cercária pela pele de quem entra em rios, lagoas e açudes contaminados.',c:'Dermatite cercariana, fase aguda febril e, na forma crônica, forma hepatoesplênica com hipertensão portal e ascite.',dx:'Exame parasitológico de fezes pelo método de Kato-Katz.',p:'Saneamento básico, controle dos caramujos e evitar contato com água doce em áreas de risco.'},
+ {d:'Toxocaríase',np:'larva migrans visceral',s:'Toxocara canis',g:'Helminto',cls:'Nematódeo de cães',v:['oral'],o:'Parasito intestinal de cães. Nas pessoas não chega à fase adulta: as larvas migram pelos tecidos. Exemplo de Uma Só Saúde.',fi:'Ovo embrionado, presente no solo contaminado com fezes de cães.',t:'Via oral: ingestão de ovos embrionados por mãos sujas de terra ou areia, especialmente em crianças (geofagia).',c:'Larva migrans visceral (febre, hepatomegalia, eosinofilia) ou ocular.',dx:'Sorologia (ELISA). Os ovos não aparecem no exame de fezes humano.',p:'Vermifugação dos cães, recolhimento das fezes, proteção de caixas de areia e higiene das mãos.'}
+];
+const Q=[
+ {q:'Qual é o jeito mais eficaz de evitar a maioria dos parasitos intestinais?',a:['Tomar vermífugo todo mês','Lavar as mãos e ter água tratada e saneamento','Evitar comer doce'],r:1,e:'A maioria é transmitida por via oral, pela ingestão de ovos e cistos em água, alimentos ou mãos contaminados com fezes.'},
+ {q:'Andar descalço na terra pode transmitir qual parasito?',a:['Giárdia','Oxiúro','Amarelão (ancilostomídeos)'],r:2,e:'A larva filarioide dos ancilostomídeos vive no solo e penetra ativamente pela pele (via cutânea).'},
+ {q:'Prurido anal noturno em crianças é um sinal típico de:',a:['Enterobíase (oxiúro)','Teníase','Amebíase'],r:0,e:'A fêmea de Enterobius vermicularis migra à noite para a região perianal, onde faz a postura.'},
+ {q:'Como se pega a tênia (solitária)?',a:['Nadando em lagoas','Comendo carne de porco ou boi mal passada','Pela picada de mosquito'],r:1,e:'A forma infectante da teníase é o cisticerco, presente na carne crua ou malcozida.'},
+ {q:'Por que o cão de casa importa para a nossa saúde?',a:['Não importa','Porque alguns vermes de cães, como o Toxocara, também infectam pessoas','Porque cães transmitem giárdia pelo latido'],r:1,e:'Pessoas, animais e ambiente compartilham parasitos: é a ideia de Uma Só Saúde.'},
+ {q:'Qual exame identifica a maioria das parasitoses intestinais?',a:['Hemograma','Exame parasitológico de fezes','Raio-X'],r:1,e:'O exame parasitológico de fezes procura ovos, larvas, cistos e trofozoítos ao microscópio.'}
+];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fichas=$('#fichas');let filtro='todos';
+const VIA={oral:'Via oral',cutanea:'Via cutânea'};
+function renderF(){fichas.innerHTML=P.map((p,i)=>(filtro==='todos'||p.g===filtro||p.v.includes(filtro))?`<button class="ficha para" data-i="${i}"><span class="pop">${esc(p.d)}</span><i>${esc(p.s).replace(' e ','</i> e <i>')}</i><span style="color:var(--muted);font-size:15px"><strong style="font-weight:600;color:var(--ink)">Forma infectante:</strong> ${esc(p.fi)}</span><span class="meta"><span class="pill">${esc(p.cls)}</span>${p.v.map(v=>`<span class="pill l">${VIA[v]}</span>`).join('')}</span></button>`:'').join('')}
+renderF();
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filtro=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderF()}));
+const dlg=$('#dlg');
+fichas.addEventListener('click',e=>{const b=e.target.closest('.para');if(!b)return;const p=P[+b.dataset.i];
+ $('#dbody').innerHTML=`<span class="pill l">${esc(p.cls)}</span><h2 id="dt" style="margin:14px 0 4px">${esc(p.d)}</h2><span style="color:var(--muted)"><i>${esc(p.s).replace(' e ','</i> e <i>')}</i> · conhecida como ${esc(p.np)}</span><dl><dt>Biologia</dt><dd>${esc(p.o)}</dd><dt>Forma infectante</dt><dd>${esc(p.fi)}</dd><dt>Mecanismo de transmissão</dt><dd>${esc(p.t)}</dd><dt>Manifestações clínicas</dt><dd>${esc(p.c)}</dd><dt>Diagnóstico laboratorial</dt><dd>${esc(p.dx)}</dd><dt>Profilaxia</dt><dd>${esc(p.p)}</dd></dl><p class="tag" style="margin:18px 0 0">O tratamento deve ser feito somente com orientação de um profissional de saúde.</p>`;
+ dlg.showModal()});
+$('#fechar').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+// quiz
+const qz=$('#quiz');let qi=0,pts=0;
+function renderQ(){if(qi>=Q.length){qz.innerHTML=`<span class="tag" style="color:#3d5a52">Quiz · resultado</span><h3 style="margin:10px 0">Você acertou ${pts} de ${Q.length}</h3><p>${pts>=5?'Mandou bem! Que tal desafiar alguém da família?':'Dá uma olhada nas fichas acima e tente de novo.'}</p><button class="btn solid" id="re">Jogar de novo</button>`;$('#re').onclick=()=>{qi=0;pts=0;renderQ()};return}
+ const q=Q[qi];qz.innerHTML=`<span class="tag" style="color:#3d5a52">Quiz · pergunta ${qi+1} de ${Q.length}</span><div class="prog"><i style="width:${qi/Q.length*100}%"></i></div><h3 style="margin:18px 0 0">${esc(q.q)}</h3><div class="opts">${q.a.map((a,j)=>`<button class="opt" data-j="${j}">${esc(a)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>`}
+qz.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o||o.disabled)return;const q=Q[qi],j=+o.dataset.j;
+ qz.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===q.r)b.classList.add('ok')});
+ if(j===q.r)pts++;else o.classList.add('no');
+ qz.querySelector('.fb').innerHTML=`<strong>${j===q.r?'Isso mesmo!':'Quase.'}</strong> ${esc(q.e)}`;
+ const n=document.createElement('button');n.className='btn';n.textContent=qi<Q.length-1?'Próxima':'Ver resultado';n.onclick=()=>{qi++;renderQ()};qz.appendChild(n)});
+renderQ();
+window.__lp=Object.assign(window.__lp||{},{P,Q,renderF,resetQ:()=>{qi=0;pts=0;renderQ()}});
+// navegação
+const views=[...document.querySelectorAll('[data-view]')].map(v=>v.dataset.view),nav=$('#nav');
+function go(){let h=location.hash.slice(1)||'inicio',anchor=null;if(!views.includes(h)){anchor=document.getElementById(h);const sec=anchor&&anchor.closest('[data-view]');h=sec?sec.dataset.view:'inicio'}
+ document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==h);
+ nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h)&&a.setAttribute('aria-current','page'));
+ nav.classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+ if(anchor)anchor.scrollIntoView();else window.scrollTo(0,0);if(h==='mapa'&&window.initMapa)window.initMapa()}
+window.addEventListener('hashchange',go);go();
+$('#menu').addEventListener('click',()=>{const o=nav.classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
+// formulário
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+ const txt=`Olá, equipe LaPaHV!\n\nAssunto: ${f.get('assunto')}\nNome: ${f.get('nome')}\nInstituição: ${f.get('inst')}\n\n${f.get('msg')}`;
+ const out=$('#fout');
+ if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>{out.textContent='Mensagem copiada. Cole num e-mail para lapahv.ufrn@gmail.com.'}).catch(()=>{out.textContent='Envie sua mensagem para lapahv.ufrn@gmail.com.'})}else out.textContent='Envie sua mensagem para lapahv.ufrn@gmail.com.'});
+// logo
+const lg=$('#logo');if(lg.getAttribute('src')){lg.hidden=false}
+}
+</script>
+<style>label{display:grid;gap:6px;font-weight:500;font-size:15px}input,select,textarea{font:16px "IBM Plex Sans",sans-serif;padding:12px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}input:focus,select:focus,textarea:focus{border-color:var(--accent)}</style>
+<style>
+.m-flag{display:inline-block;margin:6px 0 0;padding:8px 14px;border-radius:999px;background:#d9a23a;color:#0e2621;font-weight:600;font-size:14.5px}
+.m-bar-top{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;margin-bottom:18px}
+.m-field{display:grid;gap:8px;font-weight:600;font-size:14px;color:var(--title)}
+.m-field select{min-width:220px}
+.m-chips{display:flex;flex-wrap:wrap;gap:6px}
+.m-chips button{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--raised);color:var(--ink);font:500 14.5px "IBM Plex Sans",sans-serif;cursor:pointer}
+.m-chips button svg{fill:var(--title)}
+.m-chips button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.m-year input{width:200px;accent-color:#348568;min-height:42px}
+.m-year output{font-weight:700}
+.m-app{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--raised)}
+@media(max-width:900px){.m-app{grid-template-columns:minmax(0,1fr)}}
+.m-stage{position:relative;min-height:560px;background:#efe9df;touch-action:none}
+#mp{position:absolute;inset:0;width:100%;height:100%;cursor:grab;user-select:none}
+#mp:active{cursor:grabbing}
+@media(max-width:600px){.m-stage{min-height:440px}}
+.m-land{fill:#efe9df}.m-sea{fill:#cfdfe2}
+.m-ctx path{fill:#e6dfd3;stroke:#d4cbbb;stroke-width:calc(var(--u,1)*1px)}
+.m-base path{fill:#fbf8f3;stroke:#c9c1b3;stroke-width:calc(var(--u,1)*.9px);cursor:pointer}
+.m-base .m-natal{fill:#fbf8f3;stroke:#9fb3a5;stroke-width:calc(var(--u,1)*1.6px);pointer-events:none}
+.m-base path[data-area="Macaíba"]{fill:#f4f1ea;stroke:#9fb3a5;stroke-width:calc(var(--u,1)*1.6px)}
+.m-choro path{stroke:#fff;stroke-width:calc(var(--u,1)*.9px);cursor:pointer}
+.m-pct{font:800 calc(var(--u,1)*19px) "Bricolage Grotesque",sans-serif;fill:#0e2621;text-anchor:middle;dominant-baseline:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.7);stroke-width:calc(var(--u,1)*3px)}
+.m-pct.inv{fill:#fff;stroke:rgba(19,74,63,.6)}
+.m-names text{pointer-events:none}
+.m-munname{font:600 calc(var(--u,1)*12px) "IBM Plex Sans",sans-serif;letter-spacing:.2em;fill:#7a8f85;text-anchor:middle}
+.m-ctxname{font:400 calc(var(--u,1)*11px) "IBM Plex Sans",sans-serif;fill:#a39a8b;text-anchor:middle}
+.m-pin{cursor:pointer;outline:none}
+.m-pin path{fill:#134a3f;stroke:#fff;stroke-width:calc(var(--u,1)*2px)}
+.m-pin:hover path,.m-pin:focus path{fill:#348568}
+.m-pin.on path{fill:#d9a23a;stroke:#0e2621}
+.m-lens{cursor:move;outline:none}
+.m-lens .ring{fill:none;stroke:#134a3f}
+.m-lens:focus .ring{stroke:#d9a23a}
+.m-lens .tick{stroke:#134a3f;stroke-linecap:round}
+.m-lens .zoomlab{font-family:"IBM Plex Sans",sans-serif;font-weight:700;fill:#134a3f}
+.m-tools{position:absolute;top:14px;right:14px;display:grid;gap:6px}
+.m-tools button{width:44px;height:44px;border-radius:6px;border:1px solid var(--line);background:#fff;color:#134a3f;font:600 22px/1 "IBM Plex Sans",sans-serif;cursor:pointer}
+.m-views{position:absolute;left:14px;top:14px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 80px)}
+.m-views .btn{min-height:40px;padding:0 16px;font-size:14px;background:#fff;color:#0e2621;border-color:#d6d0c5}
+.m-views .btn.solid{background:#134a3f;color:#f5f0ea;border-color:#134a3f}
+.m-zoomtag{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.9);border-radius:999px;padding:6px 12px;font-size:13px;color:#3d5a52}
+.m-tourbox{position:absolute;left:14px;right:14px;bottom:56px;max-width:420px;background:#fff;color:#0e2621;border-radius:6px;padding:18px 20px;box-shadow:0 12px 32px rgba(9,25,21,.2)}
+.m-tourbox h3{color:#134a3f;margin:2px 0 6px}.m-tourbox p{margin:0 0 12px;font-size:15px}
+.m-tbtn{display:flex;gap:8px;flex-wrap:wrap}.m-tbtn .btn{min-height:40px;font-size:14px}
+.m-tbtn .btn:not(.solid){color:#0e2621;border-color:#d6d0c5}
+.m-side{border-left:1px solid var(--line);display:flex;flex-direction:column}
+@media(max-width:900px){.m-side{border-left:0;border-top:1px solid var(--line)}}
+.m-panel{padding:24px;flex:1;max-height:560px;overflow:auto}
+.m-panel h3{margin:4px 0 10px}.m-panel p{font-size:15px;color:var(--muted)}
+.m-kicker{font-size:13px;font-weight:600;color:var(--accent);margin:0}
+.m-list{list-style:none;margin:8px 0 0;padding:0;display:grid}
+.m-list button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 0;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.m-list button:hover strong{color:var(--accent)}
+.m-list strong{display:block;font-size:15px;font-weight:600}.m-list small{color:var(--muted);font-size:13.5px}
+.m-sym svg{fill:var(--title);margin-top:3px}
+.m-big{display:grid;gap:4px;margin:6px 0 18px}.m-big strong{font:800 52px/1 "Bricolage Grotesque",sans-serif;color:var(--title);letter-spacing:-.03em}.m-big span{color:var(--muted);font-size:15px}
+.m-bars{display:grid;gap:10px}
+.m-bar{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px 10px;font-size:14px}
+.m-bar i{grid-column:1;height:8px;background:var(--tint);border-radius:9px;overflow:hidden}.m-bar b{display:block;height:100%;background:#82ae86}
+.m-bar em{grid-column:2;grid-row:1/3;align-self:center;text-align:right;font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.m-bar.on b{background:#134a3f}.m-bar.on span{font-weight:700;color:var(--title)}
+.m-note{font-size:13.5px;color:var(--muted)}
+.m-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin:6px 0 14px}
+.m-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px;margin:0 0 16px}.m-dl dt{font-weight:600;color:var(--title)}.m-dl dd{margin:0;color:var(--muted)}
+.m-back{min-height:40px;font-size:14px}
+.m-foot{padding:18px 24px 22px;border-top:1px solid var(--line)}
+.m-switch{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:500;min-height:44px;cursor:pointer}
+.m-switch input{width:20px;height:20px;min-height:0;accent-color:#134a3f}
+.m-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px;color:var(--muted)}
+.m-legend span{display:flex;align-items:center;gap:8px}.m-legend i{width:18px;height:12px;border-radius:2px;flex:none;border:1px solid rgba(0,0,0,.08)}
+</style>
+<style>
+/* Ajustes de design: um elemento marcante (a lente sobre Natal), resto quieto */
+.band:not(.forest):not(.sage):not(.lensband)+.band:not(.forest):not(.sage):not(.lensband){padding-top:0}
+.lensband{overflow:hidden}
+.lensband .split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.lensband p{font-size:17.5px;max-width:42ch;color:#dfe8df;margin-bottom:28px}
+.btn.ondark{background:transparent;color:#f5f0ea;border-color:#82ae86}
+.btn.ondark:hover{background:#f5f0ea;color:#134a3f;border-color:#f5f0ea}
+.lensfig{position:relative;aspect-ratio:1/1.05;max-height:560px;margin:-20px 0}
+.lensfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.t-b{fill:none;stroke:rgba(130,174,134,.55);stroke-width:1.1px;vector-effect:non-scaling-stroke}
+.t-o{fill:rgba(245,240,234,.04);stroke:#82ae86;stroke-width:1.6px;vector-effect:non-scaling-stroke}
+.t-in{fill:#e6efe3;stroke:#134a3f;stroke-width:1px;vector-effect:non-scaling-stroke}
+.t-in.n2{fill:#b5d0b4}.t-in.n3{fill:#82ae86}
+.t-ring{fill:none;stroke:#f5f0ea;stroke-width:3px;vector-effect:non-scaling-stroke}
+.t-tick{stroke:#f5f0ea;stroke-width:2px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.t-lab{fill:#f5f0ea;font:600 13px "IBM Plex Sans",sans-serif}
+.t-sea{fill:rgba(130,174,134,.12)}
+@media(max-width:820px){.lensband .split{grid-template-columns:minmax(0,1fr)}.lensfig{max-height:420px;margin:0}}
+@media(max-width:1100px){.menu{display:inline-flex}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{padding:12px}nav a[aria-current=page]{box-shadow:inset 3px 0 0 var(--accent)}}
+</style>
+<script>
+{ /* teaser da lente na página inicial */
+ const svg=document.getElementById('teaser');const NS='http://www.w3.org/2000/svg';
+ const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+ fetch('mapa-geo.json').then(r=>r.json()).then(G=>{
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  G.bairros.forEach(b=>{for(const m of b.d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)){const x=+m[1],y=+m[2];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}});
+  const pad=14,w=x1-x0+pad*2,h=y1-y0+pad*2;svg.setAttribute('viewBox',`${x0-pad} ${y0-pad} ${w} ${h}`);
+  const defs=mk('defs',{},svg),cp=mk('clipPath',{id:'tclip'},defs),cc=mk('circle',{r:w*.17},cp);
+  const g=mk('g',{},svg);G.bairros.forEach(b=>mk('path',{d:b.d,class:'t-b'},g));
+  mk('path',{d:G.natal.d,class:'t-o'},svg);
+  const lv={Norte:'',Oeste:'',Leste:'',Sul:''};
+  const ig=mk('g',{'clip-path':'url(#tclip)'},svg);G.bairros.forEach(b=>mk('path',{d:b.d,class:'t-in '+lv[b.r]},ig));
+  const lens=mk('g',{},svg),ring=mk('circle',{r:w*.17,class:'t-ring'},lens),ticks=[0,1,2,3].map(()=>mk('line',{class:'t-tick'},lens));
+  const lab=mk('text',{class:'t-lab'},lens);lab.textContent='';
+  function place(x,y){cc.setAttribute('cx',x);cc.setAttribute('cy',y);ring.setAttribute('cx',x);ring.setAttribute('cy',y);
+   const r=w*.17;ticks.forEach((t,i)=>{const a=i*Math.PI/2;t.setAttribute('x1',x+Math.cos(a)*(r+4));t.setAttribute('y1',y+Math.sin(a)*(r+4));t.setAttribute('x2',x+Math.cos(a)*(r+16));t.setAttribute('y2',y+Math.sin(a)*(r+16))});
+   lab.setAttribute('x',x+r*.74);lab.setAttribute('y',y+r*.98);lab.setAttribute('font-size',w/24)}
+  const P=['Norte','Leste','Sul','Oeste'].map(k=>G.regioes[k].c);place(...P[0]);
+  /* a lente só se move como resposta ao cursor ou ao toque */
+  const fig=document.getElementById('lensfig');
+  const mv=e=>{const m=svg.getScreenCTM();if(!m)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());place(pt.x,pt.y)};
+  fig.addEventListener('pointermove',mv);fig.addEventListener('pointerdown',mv);
+ }).catch(()=>{});
+}
+</script>
+<style>
+.facts{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);margin:6px 0 0;border-top:1px solid var(--line)}
+.facts dt{font-weight:600;color:var(--title);padding:14px 14px 14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:15px}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}.facts dt{border-bottom:0;padding-bottom:0}}
+.facts.onforest{border-color:rgba(245,240,234,.2)}.facts.onforest dt{color:#f5f0ea;border-color:rgba(245,240,234,.2)}.facts.onforest dd{color:#cfdcd3;border-color:rgba(245,240,234,.2)}
+.mission{margin:8px 0 18px;padding:4px 0 4px 20px;border-left:3px solid var(--salvia);font:600 21px/1.35 "Bricolage Grotesque",sans-serif;color:var(--title)}
+.coord{font-size:15.5px;color:var(--muted)}
+</style>
+<style>
+/* Todas as fotos em 3x4 (os arquivos já estão nessa proporção) */
+.foto img,.card img,.m-photo{aspect-ratio:3/4!important;object-fit:cover!important;height:auto!important;width:100%}
+.split>figure.foto,.hero .stage{width:100%;max-width:420px;justify-self:end}
+.gal{align-items:start}
+.gal .ficha:nth-child(even){margin-top:0}
+@media(max-width:820px){.split>figure.foto,.hero .stage{max-width:none;justify-self:stretch}}
+</style>
+<style>
+.lab-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,72px);align-items:center;margin-top:36px}
+.lab-quote{font-size:clamp(24px,2.6vw,34px)!important;line-height:1.2!important;padding:8px 0 8px 28px!important;border-left-width:4px!important;margin:0!important}
+@media(max-width:820px){.lab-row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+/* ===== Estrutura de design (dez/2026): painéis, ritmo, cabeçalhos centrais, cantos em 3 degraus ===== */
+:root{--frame:light-dark(#e7e1d6,#06120f);--soft:light-dark(#e6efe3,#16322b);--r-panel:28px;--r-card:16px;--r-pill:999px;--gap:clamp(10px,1.4vw,16px);--t:.25s}
+body{background:var(--frame)}
+header{background:color-mix(in srgb,var(--frame) 92%,transparent);border-bottom:0}
+.bar{max-width:1372px}
+main .band{width:min(1340px,calc(100% - 2*var(--gap)));margin:var(--gap) auto;border-radius:var(--r-panel);background:var(--bg);padding:clamp(40px,6vw,88px) clamp(20px,5vw,72px)!important}
+main .band.soft{background:var(--soft)}
+main .band.forest{background:#134a3f}main .band.sage{background:#82ae86}
+main section>.band:first-child{margin-top:calc(var(--gap) / 2)}
+.band:not(.forest):not(.sage):not(.lensband)+.band:not(.forest):not(.sage):not(.lensband){padding-top:clamp(40px,6vw,88px)}
+.wrap.narrow{max-width:760px}
+/* cabeçalho de seção sempre igual */
+.sh{text-align:center;max-width:720px;margin:0 auto clamp(32px,4vw,48px)}
+.sh h2{margin:0 0 12px}.sh p{margin:0 auto;color:var(--muted);font-size:17.5px;max-width:60ch}
+.forest .sh p{color:#dfe8df}
+/* cantos */
+.foto img,.card img,.m-photo{border-radius:var(--r-card)!important}
+.para,dialog,.quiz,#form,.m-app,.m-tourbox{border-radius:var(--r-card)!important}
+#piraja{border-radius:var(--r-card)!important}
+.btn,.chip,.pill,.m-chips button,.m-views .btn{border-radius:var(--r-pill)!important}
+input,select,textarea{border-radius:12px}
+.btn.light{background:#f5f0ea;color:#134a3f;border-color:#f5f0ea}.btn.light:hover{background:#fff;border-color:#fff}
+/* início */
+.proofs{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.proofs li{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--r-pill);background:var(--soft);color:var(--title);font-size:14.5px;font-weight:500}
+.proofs li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:var(--bg);border-radius:var(--r-card);padding:24px 22px 22px;display:grid;gap:8px;align-content:space-between;min-height:150px}
+.stat strong{font:800 clamp(38px,4.4vw,56px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;color:var(--title)}
+.stat span{color:var(--muted);font-size:15px}
+.stat.dark{background:#134a3f}.stat.dark strong{color:#f5f0ea}.stat.dark span{color:#cfdcd3}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trust{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px}
+.trust li{padding:8px 16px;border-radius:var(--r-pill);border:1px solid color-mix(in srgb,var(--title) 25%,transparent);color:var(--title);font-size:14.5px}
+.gal img{aspect-ratio:3/4!important}
+.galnav{display:none;justify-content:center;gap:10px;margin-top:18px}
+.rnd{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--raised);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:900px){
+ .gal{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px;scrollbar-width:none}
+ .gal::-webkit-scrollbar{display:none}
+ .gal>figure{flex:0 0 72%;scroll-snap-align:center}
+ .galnav{display:flex}}
+.lensfig{cursor:crosshair;touch-action:none}
+/* plataformas */
+.pick{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.pill-btn{min-height:44px;padding:0 20px;border-radius:var(--r-pill);border:1.5px solid color-mix(in srgb,var(--title) 30%,transparent);background:transparent;color:var(--title);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer;transition:background var(--t),color var(--t)}
+.pill-btn[aria-pressed=true]{background:var(--title);color:var(--bg);border-color:var(--title)}
+.plat{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.plat{grid-template-columns:minmax(0,1fr)}}
+.phones{display:grid;place-items:center;min-height:clamp(470px,56vw,640px);position:relative}
+.phone{grid-area:1/1;width:clamp(230px,24vw,290px);padding:9px;border-radius:50px;border:0;background:linear-gradient(145deg,#3b4542,#151b1a 45%,#2c3533);box-shadow:0 34px 60px -22px rgba(9,25,21,.5),inset 0 0 0 1.5px #5b6663,inset 0 0 0 4px #0b0f0e;cursor:pointer;transition:transform .4s ease,filter .4s ease,opacity .4s ease;position:relative}
+.phone::before{content:"";position:absolute;right:-3px;top:27%;width:3px;height:64px;border-radius:0 3px 3px 0;background:#2c3533}
+.phone::after{content:"";position:absolute;left:-3px;top:20%;width:3px;height:44px;border-radius:3px 0 0 3px;background:#2c3533;box-shadow:0 58px 0 #2c3533}
+.scrn{display:block;border-radius:41px;overflow:hidden;background:#fff;position:relative}
+.scrn.cream{background:#f4f1ea}
+.sb{display:flex;align-items:center;justify-content:space-between;height:38px;padding:4px 22px 0 28px;color:#0e2621;position:relative}
+.sb b{font:600 14px/1 -apple-system,"SF Pro Text","IBM Plex Sans",sans-serif;letter-spacing:-.01em}
+.sb .isl{position:absolute;left:50%;top:9px;width:31%;height:24px;margin-left:-15.5%;border-radius:20px;background:#000}
+.sb .ic{display:flex;align-items:center;gap:5px}.sb svg{fill:#0e2621}
+.bat{width:24px;height:12px;border:1.5px solid rgba(14,38,33,.45);border-radius:4px;padding:1.5px;position:relative}
+.bat::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;border-radius:0 2px 2px 0;background:rgba(14,38,33,.45)}
+.bat i{display:block;width:78%;height:100%;border-radius:1.5px;background:#0e2621}
+.phone img{display:block;width:100%;aspect-ratio:484/950;object-fit:cover;object-position:top;border-radius:0;transition:opacity .25s}
+.phone.on{transform:translateX(-14%);z-index:2;cursor:default}
+.phone.off{transform:translateX(34%) scale(.8);filter:blur(2.5px) saturate(.7);opacity:.7;z-index:1}
+.phone.off:hover{opacity:.9}
+@media(max-width:860px){.phone.on{transform:translateX(-10%)}.phone.off{transform:translateX(38%) scale(.78)}}
+.pinfo h3{font-size:clamp(26px,2.6vw,34px);margin:0 0 12px;letter-spacing:-.02em}
+.pinfo>p{color:var(--muted);margin-bottom:18px}
+.pinfo ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:0;border-top:1px solid color-mix(in srgb,var(--title) 15%,transparent)}
+.pinfo li{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--title) 15%,transparent);font-size:15.5px}
+.pinfo li b{color:var(--title);font-weight:600}
+.scr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px;font-size:14.5px;color:var(--muted)}
+.scr .pill-btn{min-height:40px;font-size:14px;padding:0 16px}
+/* termos e dúvidas */
+.terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.terms>div{background:var(--soft);border-radius:var(--r-card);padding:24px 22px}
+.terms h3{font-size:19px;margin-bottom:8px}.terms p{margin:0;color:var(--muted);font-size:15.5px}
+@media(max-width:1000px){.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.terms{grid-template-columns:minmax(0,1fr)}}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--bg);border-radius:var(--r-card);padding:0 22px}
+.faq summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-weight:600;color:var(--title);list-style:none;font-size:16.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 "IBM Plex Sans",sans-serif;color:var(--accent);transition:transform var(--t)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:var(--muted)}
+/* links externos */
+a[target=_blank]::after{content:" ↗";font-weight:400}
+/* rodapé como painel */
+footer{width:min(1340px,calc(100% - 2*var(--gap)));margin:var(--gap) auto;border-radius:var(--r-panel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s);
+/* galeria: carrossel no celular */
+const gal=$('#gal');
+const gStep=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+14),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('#gprev').addEventListener('click',()=>gStep(-1));$('#gnext').addEventListener('click',()=>gStep(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){gStep(1);e.preventDefault()}if(e.key==='ArrowLeft'){gStep(-1);e.preventDefault()}});
+/* plataformas: foco e contexto */
+const PL=[
+ {n:'Enteroparasitos em Foco',u:'https://enteroparasitos-em-foco.pages.dev/',d:'Site de estudo para a graduação: ciclos, morfologia, diagnóstico e imunologia dos parasitos intestinais, com simuladores e casos clínicos fictícios.',l:[['8 módulos','de fundamentos a epidemiologia e controle'],['Bancada de EPF','receba uma amostra, escolha a técnica e emita o laudo'],['Laminário','microscópio virtual com 22 lâminas em escala real'],['Funciona sem internet','depois da primeira visita, como aplicativo']],s:['Painel','Laminário']},
+ {n:'Pirajá',u:'https://piraja.pages.dev/',d:'Painel de análise epidemiológica: transforma a planilha de uma coleta de exames parasitológicos em relatório, direto no navegador.',l:[['Prevalência por paciente','com intervalo de confiança de 95%'],['Comparação entre métodos','de fezes e de lâmina (Graham)'],['Mapas por território','a partir do bairro e do município'],['Relatório em PDF e Excel','e os dados não saem do seu computador']],s:['Início','Prevalência']}
+];
+const phones=[...document.querySelectorAll('.phone')],picks=[...document.querySelectorAll('.pick .pill-btn')],info=$('#pinfo');let cur=0,scr=[0,0];
+function show(i){cur=i;
+ phones.forEach((p,k)=>{p.classList.toggle('on',k===i);p.classList.toggle('off',k!==i);p.tabIndex=k===i?-1:0;p.setAttribute('aria-hidden',k===i?'false':'false')});
+ picks.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ const p=PL[i];
+ info.innerHTML=`<h3>${p.n}</h3><p>${p.d}</p><div class="scr"><span>Ver a tela:</span>${p.s.map((s,k)=>`<button class="pill-btn" data-s="${k}" aria-pressed="${k===scr[i]}">${s}</button>`).join('')}</div><ul>${p.l.map(([a,b])=>`<li><b>${a}</b>: ${b}</li>`).join('')}</ul><a class="btn solid" href="${p.u}" target="_blank" rel="noopener">Abrir o ${p.n}</a>`}
+function setScr(k){scr[cur]=k;const img=phones[cur].querySelector('img'),src=img.dataset.s.split('|');img.src=src[k];info.querySelectorAll('.scr .pill-btn').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))}
+phones.forEach((p,k)=>p.addEventListener('click',()=>{if(k!==cur)show(k)}));
+picks.forEach((b,k)=>b.addEventListener('click',()=>show(k)));
+info.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setScr(+b.dataset.s)});
+show(0);
+window.__lp=Object.assign(window.__lp||{},{PL,showPlat:()=>show(cur)});
+}
+</script>
+
+<style>
+/* primeiro bloco: foto em painel inteiro, texto por cima com degradê Floresta para contraste */
+main .band.herofoto{position:relative;overflow:hidden;background:#134a3f;min-height:min(86vh,760px);display:flex;align-items:flex-end;padding:0!important}
+.hf-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.herofoto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(13,46,39,.92) 0%,rgba(13,46,39,.78) 34%,rgba(13,46,39,.25) 62%,rgba(13,46,39,0) 80%),linear-gradient(0deg,rgba(13,46,39,.55) 0%,rgba(13,46,39,0) 45%)}
+.hf-txt{position:relative;z-index:2;max-width:640px;padding:clamp(40px,6vw,88px) clamp(20px,5vw,72px)}
+.herofoto h1{color:#f5f0ea}
+.herofoto .lede{color:#e6efe3}
+.herofoto .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.herofoto .proofs li{background:rgba(245,240,234,.14);color:#f5f0ea;border:1px solid rgba(245,240,234,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.herofoto .proofs li::before{background:#d9a23a}
+@media(max-width:820px){main .band.herofoto{min-height:auto;padding-top:min(78vw,420px)!important}.hf-img{height:64%;object-position:56% 50%;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}main .band.herofoto{background:#0d2e27}
+ .herofoto::before{background:linear-gradient(0deg,rgba(13,46,39,.96) 0%,rgba(13,46,39,.9) 52%,rgba(13,46,39,.35) 75%,rgba(13,46,39,0) 92%)}}
+</style>
+<style>
+/* primeiro bloco: texto em proporção com a foto */
+.herofoto .hf-txt{max-width:540px;padding:clamp(32px,5vw,64px) clamp(20px,5vw,64px)}
+@media(min-width:900px){.herofoto .hero-t{font-size:clamp(36px,3.5vw,48px)!important;line-height:1.04}}
+.herofoto .hero-t{margin-bottom:16px!important}
+.herofoto .lede{font-size:clamp(16px,1.25vw,17.5px);line-height:1.6;max-width:44ch}
+.herofoto .cta{margin-top:22px}
+main .band.herofoto{min-height:min(78vh,680px)}
+.herofoto::before{background:linear-gradient(90deg,rgba(13,46,39,.9) 0%,rgba(13,46,39,.74) 30%,rgba(13,46,39,.2) 55%,rgba(13,46,39,0) 72%),linear-gradient(0deg,rgba(13,46,39,.5) 0%,rgba(13,46,39,0) 40%)}
+@media(max-width:820px){.herofoto::before{background:linear-gradient(0deg,rgba(13,46,39,.96) 0%,rgba(13,46,39,.9) 52%,rgba(13,46,39,.35) 75%,rgba(13,46,39,0) 92%)}main .band.herofoto{min-height:auto}}
+</style>
+<style>
+/* mapa por bairro, sem números */
+.m-choro path{fill:#e6efe3;stroke:#134a3f;stroke-width:calc(var(--u,1)*.8px);cursor:pointer}
+.m-choro path.tem{fill:#82ae86}
+.m-choro path.sel{fill:#d9a23a}
+.m-bname{font:600 calc(var(--u,1)*9.5px) "IBM Plex Sans",sans-serif;fill:#0e2621;text-anchor:middle;dominant-baseline:middle;pointer-events:none;paint-order:stroke;stroke:rgba(245,240,234,.85);stroke-width:calc(var(--u,1)*2.5px)}
+.m-pin path{stroke:#fff;stroke-width:calc(var(--u,1)*2px)}
+.m-pin.p-ensinar path{fill:#134a3f}.m-pin.p-ciencia path{fill:#d9a23a;stroke:#0e2621}.m-pin.p-evento path{fill:#fff;stroke:#134a3f}
+.m-pin:hover path,.m-pin:focus path{filter:brightness(1.15)}
+.m-pin.on path{stroke:#0e2621;stroke-width:calc(var(--u,1)*3.5px)}
+.m-sym{display:inline-flex;flex:none}.m-sym svg{margin-top:0}
+.m-sym.p-ensinar svg{fill:#134a3f}.m-sym.p-ciencia svg{fill:#d9a23a;stroke:#0e2621;stroke-width:1.5}.m-sym.p-evento svg{fill:#fff;stroke:#134a3f;stroke-width:2}
+.m-list .m-sym{margin-top:3px}
+.m-gk{display:flex;gap:8px;align-items:flex-start;margin:20px 0 4px!important;line-height:1.35}
+.m-soon{margin:18px 0;padding:14px 16px;border-radius:12px;background:var(--tint)}.m-soon strong{color:var(--title)}.m-soon p{margin:4px 0 0}
+.m-chips button{min-height:44px}
+.m-legend{grid-template-columns:1fr}
+.m-legend>span{display:flex;align-items:center;gap:8px}
+</style>
+<style>
+/* ---------- painel de administração ---------- */
+.lp-card{background:var(--bg);border-radius:16px;padding:24px;margin-bottom:14px}
+.lp-card h3{margin:0 0 8px}.lp-card p{color:var(--muted);margin:0 0 12px}
+.lp-hero{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:#134a3f;color:#f5f0ea}.lp-hero h3{color:#f5f0ea}.lp-hero p{color:#cfdcd3;max-width:52ch}
+.lp-hero .btn.solid{background:#f5f0ea;color:#134a3f;border-color:#f5f0ea}
+.lp-who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:-20px 0 18px;color:var(--muted)}
+.lp-pill{padding:4px 12px;border-radius:999px;background:var(--bg);color:var(--title);font-size:13.5px;font-weight:600}
+.lp-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px}
+.lp-tabs .pill-btn{min-height:42px}
+.lp-note{color:var(--muted);font-size:14.5px}
+.lp-changes{list-style:none;margin:0;padding:0}
+.lp-changes li{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lp-changes .btn{min-height:38px;padding:0 14px;font-size:14px}
+.lp-where{font-size:13.5px;font-weight:600;color:var(--accent)}.lp-txt{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:640px){.lp-changes li{grid-template-columns:minmax(0,1fr) auto}.lp-where{grid-column:1/-1}.lp-txt{grid-column:1/-1;white-space:normal}}
+.lp-save{position:sticky;top:76px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft);padding:10px 0 14px}
+.lp-list{display:grid;gap:10px}
+.lp-item{background:var(--soft);border-radius:12px;padding:0 18px}
+.lp-item>summary{min-height:52px;display:flex;align-items:center;font-weight:600;color:var(--title);cursor:pointer}
+.lp-item[open]{padding-bottom:16px}
+.lp-f{display:grid;gap:6px;margin:12px 0}.lp-f>label{font-size:14px;font-weight:600;color:var(--title)}
+.lp-f textarea,.lp-f input[type=text],.lp-f select,.lp-dlg textarea{width:100%;font:16px "IBM Plex Sans",sans-serif}
+label.lp-chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px}label.lp-chk input{width:20px;height:20px;min-height:0}
+.lp-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.lp-row .btn{min-height:40px;font-size:14px}
+.lp-del{color:#9a2b1d!important;border-color:#e2c5bf!important}
+.lp-imgs{display:flex;flex-wrap:wrap;gap:12px}.lp-imgs figure{margin:0;display:grid;gap:6px;width:120px}.lp-imgs img{width:120px;height:120px;object-fit:cover;border-radius:10px;aspect-ratio:auto!important}
+.lp-imgs .btn{min-height:36px;font-size:13.5px;padding:0 12px}
+.lp-dlg{border:0;border-radius:16px;padding:22px;max-width:min(460px,92vw)}.lp-dlg label{display:grid;gap:8px}
+/* modo de edição */
+body.lp-edit [data-lpk]{outline:1.5px dashed #d9a23a;outline-offset:3px;cursor:text}
+body.lp-edit img[data-lpk]{cursor:pointer}
+body.lp-edit [data-lpk]:hover{outline-style:solid}
+body.lp-edit [data-lpk]:focus{outline:2.5px solid #d9a23a;background:rgba(217,162,58,.08)}
+body.lp-edit main{padding-bottom:120px}
+#lp-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(1100px,calc(100% - 24px));display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px 12px 22px;border-radius:22px;background:rgba(19,74,63,.94);color:#f5f0ea;box-shadow:0 18px 40px -16px rgba(9,25,21,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#lp-bar[hidden]{display:none}
+#lp-bar .lp-hint{color:#cfdcd3;font-size:14px;flex:1 1 260px}
+#lp-bar label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:500;color:#f5f0ea}
+#lp-bar select,#lp-bar input{min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid rgba(245,240,234,.3);background:#0e2621;color:#f5f0ea;font-size:15px}
+#lp-bar #lp-bstatus{font-size:14px;color:#f5e3b8}
+#lp-bar .btn.solid{background:#f5f0ea;color:#134a3f;border-color:#f5f0ea}
+.btn:disabled{opacity:.45;cursor:default}
+</style>
+<script>window.__lpEquipe=[{"nome":"Lilian Giotto Zaros","funcao":"Coordenadora","grupo":"coord","foto":""},{"nome":"Henrique Rocha de Medeiros","funcao":"Coordenador","grupo":"coord","foto":""},{"nome":"Bianca Posterli Firmino","funcao":"Licenciatura em Ciências Biológicas · bolsista PIBITI","grupo":"est","foto":""}];</script>
+<script src="/vendor/purify.min.js"></script>
+<script src="admin.js"></script>
+<style>
+/* equipe, ocultar, tamanho e seleção */
+.pessoa .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;aspect-ratio:1!important}
+.lp-off{display:none!important}
+body.lp-edit .lp-off-ed{opacity:.28;outline:2px dashed #b5482f!important;outline-offset:3px}
+body.lp-edit .lp-sel{outline:3px solid #134a3f!important;outline-offset:4px;box-shadow:0 0 0 7px rgba(217,162,58,.45)!important}
+#lp-tools{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;width:100%;padding-top:8px;border-top:1px solid rgba(245,240,234,.18)}
+#lp-tools[hidden]{display:none}
+#lp-tools .lp-what{font-size:14px;color:#f5e3b8;margin-right:6px}
+#lp-tools button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(245,240,234,.35);background:transparent;color:#f5f0ea;font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+#lp-tools button:hover{background:rgba(245,240,234,.12)}
+#lp-tools button:disabled{opacity:.35;cursor:default}
+#lp-tools .lp-hide{border-color:#e9a08f;color:#ffd5cc}
+</style>
+<style>/* sempre no modo claro */
+:root,:root[data-theme]{color-scheme:light!important}
+</style>
+</body>
+</html>
