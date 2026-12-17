@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>LaPaHV · UFRN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -563,15 +564,9 @@ input,select,textarea{border-width:1px;border-radius:4px}
  <div class="band">
   <div class="wrap">
    <h3 style="margin-bottom:18px">Coordenação</h3>
-   <div class="cards" style="margin-bottom:44px">
-    <div class="ficha pessoa"><div class="av">LZ</div><div><strong>Lilian Giotto Zaros</strong><p>Coordenadora</p></div></div>
-    <div class="ficha pessoa"><div class="av">HM</div><div><strong>Henrique Rocha de Medeiros</strong><p>Coordenador</p></div></div>
-   </div>
+   <div class="cards" id="eq-coord" style="margin-bottom:44px"></div>
    <h3 style="margin-bottom:18px">Estudantes</h3>
-   <div class="cards">
-    <div class="ficha pessoa"><div class="av">BF</div><div><strong>Bianca Posterli Firmino</strong><p>Licenciatura em Ciências Biológicas · bolsista PIBITI</p></div></div>
-   </div>
-   <div class="todo" style="margin-top:32px"><b>A completar:</b> os demais integrantes aparecem aqui quando tiverem "Autoriza aparecer" marcado na planilha.</div>
+   <div class="cards" id="eq-est"></div>
   </div>
  </div>
 </section>
@@ -1037,7 +1032,25 @@ body.lp-edit main{padding-bottom:120px}
 #lp-bar .btn.solid{background:#f5f0ea;color:#134a3f;border-color:#f5f0ea}
 .btn:disabled{opacity:.45;cursor:default}
 </style>
+<script>window.__lpEquipe=[{"nome":"Lilian Giotto Zaros","funcao":"Coordenadora","grupo":"coord","foto":""},{"nome":"Henrique Rocha de Medeiros","funcao":"Coordenador","grupo":"coord","foto":""},{"nome":"Bianca Posterli Firmino","funcao":"Licenciatura em Ciências Biológicas · bolsista PIBITI","grupo":"est","foto":""}];</script>
 <script src="/vendor/purify.min.js"></script>
 <script src="admin.js"></script>
+<style>
+/* equipe, ocultar, tamanho e seleção */
+.pessoa .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;aspect-ratio:1!important}
+.lp-off{display:none!important}
+body.lp-edit .lp-off-ed{opacity:.28;outline:2px dashed #b5482f!important;outline-offset:3px}
+body.lp-edit .lp-sel{outline:3px solid #134a3f!important;outline-offset:4px;box-shadow:0 0 0 7px rgba(217,162,58,.45)!important}
+#lp-tools{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;width:100%;padding-top:8px;border-top:1px solid rgba(245,240,234,.18)}
+#lp-tools[hidden]{display:none}
+#lp-tools .lp-what{font-size:14px;color:#f5e3b8;margin-right:6px}
+#lp-tools button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(245,240,234,.35);background:transparent;color:#f5f0ea;font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+#lp-tools button:hover{background:rgba(245,240,234,.12)}
+#lp-tools button:disabled{opacity:.35;cursor:default}
+#lp-tools .lp-hide{border-color:#e9a08f;color:#ffd5cc}
+</style>
+<style>/* sempre no modo claro */
+:root,:root[data-theme]{color-scheme:light!important}
+</style>
 </body>
 </html>

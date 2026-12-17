@@ -13,7 +13,7 @@ let db = null, email = '', assets = null, admin = false, editando = false, texto
 /* ---------- 1. tudo o que é texto ou foto na página ganha uma chave ---------- */
 const INLINE = new Set(['A', 'B', 'I', 'EM', 'STRONG', 'SPAN', 'BR', 'SMALL', 'SUB', 'SUP', 'MARK']);
 const TEXTTAG = new Set(['H1', 'H2', 'H3', 'H4', 'P', 'LI', 'A', 'BUTTON', 'FIGCAPTION', 'SUMMARY', 'DT', 'DD', 'BLOCKQUOTE', 'TD', 'TH', 'SPAN', 'STRONG', 'SMALL', 'B', 'I', 'EM', 'LABEL']);
-const SKIP = 'script,style,svg,noscript,dialog,select,textarea,input,#mp,#m-panel,#m-tourbox,#m-tipos,#m-legend,#fichas,#quiz,#pinfo,.phones,#lp-admin,#lp-bar,.lensfig,.m-tools,.m-views,#fout,[data-view="admin"]';
+const SKIP = 'script,style,svg,noscript,dialog,select,textarea,input,#mp,#m-panel,#m-tourbox,#m-tipos,#m-legend,#fichas,#quiz,#pinfo,.phones,#lp-admin,#lp-bar,.lensfig,.m-tools,.m-views,#fout,#eq-coord,#eq-est,[data-view="admin"]';
 const norm = s => s.replace(/\s+/g, ' ').trim();
 const hash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); };
 const inlineOnly = el => [...el.children].every(c => INLINE.has(c.tagName) && inlineOnly(c));
@@ -30,6 +30,39 @@ const vistos = {};
 const chave = (pref, base) => { const k = pref + hash(base); vistos[k] = (vistos[k] || 0) + 1; return k + '_' + vistos[k]; };
 campos.forEach(el => { el.__orig = el.innerHTML; el.__k = chave('t', norm(el.innerHTML)); el.dataset.lpk = el.__k; porChave[el.__k] = el; });
 fotos.forEach(el => { el.__orig = el.getAttribute('src'); el.__origAlt = el.getAttribute('alt') || ''; el.__k = chave('i', el.__orig + '|' + el.__origAlt); el.dataset.lpk = el.__k; porChave[el.__k] = el; });
+/* chave de estrutura para qualquer elemento (ordem, tamanho, ocultar) */
+const NAO = '#lp-bar,dialog,script,style,[data-view="admin"]';
+const porEk = {};
+(function marca(el, caminho) { [...el.children].forEach((c, i) => { if (c.matches(NAO)) return; const k = caminho + '.' + i; c.__ek = 'e' + hash(k); porEk[c.__ek] = c; marca(c, k); }); })(document.body, 'b');
+const ZONAS = '#mp,#m-panel,#m-tourbox,#m-tipos,#fichas,#quiz,#pinfo,.phones,#eq-coord,#eq-est,.lensfig';
+let layout = { ocultos: [], tam: {}, ordem: {} };
+function aplicaLayout() {
+  const L = layout || {};
+  for (const pk in (L.ordem || {})) { const p = porEk[pk]; if (!p) continue; (L.ordem[pk] || []).forEach(ck => { const c = porEk[ck]; if (c && c.parentElement === p) p.appendChild(c); }); }
+  const off = new Set(L.ocultos || []);
+  Object.values(porEk).forEach(el => {
+    const o = off.has(el.__ek); el.classList.toggle('lp-off', o && !editando); el.classList.toggle('lp-off-ed', o && editando);
+    const f = (L.tam || {})[el.__ek]; el.style.zoom = f && f !== 1 ? String(f) : '';
+  });
+}
+function guardaOrdem(p) { if (!p || !p.__ek) return; layout.ordem = layout.ordem || {}; layout.ordem[p.__ek] = [...p.children].map(c => c.__ek).filter(Boolean); }
+let tLayout = null;
+function salvaLayout() { clearTimeout(tLayout); status('Salvando…'); tLayout = setTimeout(() => db.doc('dados/layout').set(JSON.parse(JSON.stringify(layout))).then(() => status('Salvo'), () => status('Não foi possível salvar.')), 500); }
+
+/* equipe */
+function renderEquipe(lista) {
+  const gr = { coord: document.getElementById('eq-coord'), est: document.getElementById('eq-est') };
+  if (!gr.coord || !gr.est) return;
+  gr.coord.textContent = ''; gr.est.textContent = '';
+  (lista || []).forEach(p => {
+    const ini = (p.nome || '').split(/\s+/).filter(Boolean); const sig = ((ini[0] || '')[0] || '') + ((ini.length > 1 ? ini[ini.length - 1] : '')[0] || '');
+    const av = h('div', { class: 'av' }); if (okSrc(p.foto)) av.append(h('img', { src: p.foto, alt: '' })); else av.textContent = sig.toUpperCase();
+    (gr[p.grupo] || gr.est).append(h('div', { class: 'ficha pessoa' }, av, h('div', {}, h('strong', { text: p.nome || '' }), h('p', { text: p.funcao || '' }))));
+  });
+  Object.entries(gr).forEach(([k, el]) => { const t = el.previousElementSibling; if (t && t.tagName === 'H3') t.classList.toggle('lp-off', !el.children.length && !editando); });
+}
+renderEquipe(window.__lpEquipe);
+
 const vistaDe = el => { const s = el.closest('[data-view]'); return s ? s.dataset.view : (el.closest('footer') ? 'rodapé' : 'menu'); };
 
 const limpa = html => window.DOMPurify ? DOMPurify.sanitize(html, { ALLOWED_TAGS: [...INLINE].map(t => t.toLowerCase()), ALLOWED_ATTR: ['href', 'target', 'rel', 'class'] }) : null;
@@ -60,10 +93,13 @@ function guardaPadrao() {
   const L = LP();
   if (L.P && !PADRAO.parasitos) PADRAO.parasitos = JSON.parse(JSON.stringify(L.P));
   if (L.Q && !PADRAO.quiz) PADRAO.quiz = JSON.parse(JSON.stringify(L.Q));
+  if (!PADRAO.equipe) PADRAO.equipe = JSON.parse(JSON.stringify(window.__lpEquipe || []));
   if (L.PL && !PADRAO.plataformas) PADRAO.plataformas = L.PL.map((p, i) => ({ ...JSON.parse(JSON.stringify(p)), telas: (document.querySelectorAll('.phone img')[i]?.dataset.s || '').split('|').filter(Boolean) }));
 }
 function aplicaDados(id) {
   const L = LP(), d = dados[id];
+  if (id === 'equipe') renderEquipe(d ? d.itens : PADRAO.equipe);
+  if (id === 'layout') { layout = d ? JSON.parse(JSON.stringify(d)) : { ocultos: [], tam: {}, ordem: {} }; aplicaLayout(); }
   if (id === 'parasitos' && L.P) { L.P.splice(0, L.P.length, ...(d ? d.itens : PADRAO.parasitos)); L.renderF && L.renderF(); }
   if (id === 'quiz' && L.Q) { L.Q.splice(0, L.Q.length, ...(d ? d.itens : PADRAO.quiz)); L.resetQ && L.resetQ(); }
   if (id === 'plataformas' && L.PL) {
@@ -94,7 +130,7 @@ async function conecta() {
   guardaPadrao();
   try {
     const r = await fetch('/api/conteudo', { cache: 'no-store' });
-    if (r.ok) { const j = await r.json(); textos = j.textos || {}; dados = j.dados || {}; aplicaTextos(); ['parasitos', 'quiz', 'plataformas', 'mapa'].forEach(id => { if (dados[id]) aplicaDados(id); }); }
+    if (r.ok) { const j = await r.json(); textos = j.textos || {}; dados = j.dados || {}; aplicaTextos(); ['parasitos', 'quiz', 'plataformas', 'mapa', 'equipe', 'layout'].forEach(id => { if (dados[id]) aplicaDados(id); }); }
   } catch (e) {}
   mapaPronto();
   try { const r = await API('/admin/api/eu'); if (r.ok && r.type === 'basic') { const j = await r.json(); admin = !!j.email; email = j.email || ''; } } catch (e) {}
@@ -108,7 +144,7 @@ function liga(on) {
   editando = on; document.body.classList.toggle('lp-edit', on);
   try { sessionStorage.setItem('lp-edit', on ? '1' : ''); } catch (e) {}
   campos.forEach(el => { if (on) { el.setAttribute('contenteditable', 'true'); el.spellcheck = true; } else el.removeAttribute('contenteditable'); });
-  $('#lp-bar').hidden = !on;
+  $('#lp-bar').hidden = !on; if (!on) seleciona(null); aplicaLayout(); renderEquipe(dados.equipe ? dados.equipe.itens : PADRAO.equipe);
   if (on && location.hash === '#admin') location.hash = '#inicio';
   renderAdmin();
 }
@@ -143,12 +179,46 @@ function prompt2(rotulo, valor) {
     d.addEventListener('close', () => { res(inp.value); d.remove(); }); document.body.append(d); d.showModal();
   });
 }
+let sel = null;
+const SELETOR = '[data-lpk],.ico,svg,figure,.card,.ficha,.stat,.pessoa,details,li,.terms>div,.para,.btn,.pill-btn,.lp-pilula,.band,h1,h2,h3,p,ul,.cards,.gal,.stats,.cta,.split>div,.wrap';
+const nomeDe = el => el.classList.contains('band') ? 'painel inteiro' : el.matches('img,figure') ? 'foto' : el.matches('svg,.ico') ? 'ícone' : el.matches(ZONAS) ? 'bloco interativo' : el.matches('h1,h2,h3,h4') ? 'título' : el.matches('a,button,.btn,.pill-btn') ? 'botão ou link' : el.matches('li') ? 'item de lista' : el.matches('.ficha,.card,.stat,.pessoa,.terms>div,details') ? 'cartão' : el.matches('p,figcaption,span,strong,dt,dd') ? 'texto' : 'bloco';
+function seleciona(el) {
+  if (sel) sel.classList.remove('lp-sel'); sel = el && el.__ek ? el : null;
+  const t = $('#lp-tools'); if (!t) return; t.hidden = !sel; if (!sel) return;
+  sel.classList.add('lp-sel');
+  const irmaos = [...sel.parentElement.children].filter(c => c.__ek && !c.matches(NAO));
+  const i = irmaos.indexOf(sel), oculto = (layout.ocultos || []).includes(sel.__ek), f = (layout.tam || {})[sel.__ek] || 1;
+  $('#lp-what').textContent = 'Selecionado: ' + nomeDe(sel) + (f !== 1 ? ' · ' + Math.round(f * 100) + '%' : '');
+  $('#lp-up').disabled = i <= 0; $('#lp-down').disabled = i < 0 || i >= irmaos.length - 1;
+  $('#lp-parent').disabled = !sel.parentElement || !sel.parentElement.__ek || sel.parentElement.matches('section,main,body');
+  $('#lp-hide').textContent = oculto ? 'Mostrar' : 'Ocultar';
+}
+function move(d) {
+  if (!sel) return; const p = sel.parentElement; const irmaos = [...p.children].filter(c => c.__ek); const i = irmaos.indexOf(sel), j = i + d;
+  if (j < 0 || j >= irmaos.length) return;
+  if (d < 0) p.insertBefore(sel, irmaos[j]); else p.insertBefore(sel, irmaos[j].nextSibling);
+  guardaOrdem(p); salvaLayout(); seleciona(sel); sel.scrollIntoView({ block: 'nearest' });
+}
+function tamanho(d) {
+  if (!sel) return; layout.tam = layout.tam || {}; let f = (layout.tam[sel.__ek] || 1) + d; f = Math.round(Math.min(1.6, Math.max(0.4, f)) * 10) / 10;
+  if (f === 1) delete layout.tam[sel.__ek]; else layout.tam[sel.__ek] = f;
+  aplicaLayout(); salvaLayout(); seleciona(sel);
+}
+function oculta() {
+  if (!sel) return; layout.ocultos = layout.ocultos || []; const k = sel.__ek; const i = layout.ocultos.indexOf(k);
+  if (i < 0) layout.ocultos.push(k); else layout.ocultos.splice(i, 1);
+  aplicaLayout(); salvaLayout(); seleciona(sel);
+}
 window.addEventListener('click', e => {
   if (!editando || e.target.closest('#lp-bar,.lp-dlg')) return;
+  const zona = e.target.closest(ZONAS);
+  const alvo = zona || e.target.closest(SELETOR);
+  if (alvo && alvo.__ek && !alvo.closest('[data-view="admin"]')) seleciona(alvo);
+  if (zona) { e.preventDefault(); e.stopPropagation(); return; }
   const img = e.target.closest('img[data-lpk]');
-  if (img) { e.preventDefault(); e.stopPropagation(); trocaFoto(img); return; }
+  if (img && e.detail >= 2) { e.preventDefault(); e.stopPropagation(); trocaFoto(img); return; }
   const el = e.target.closest('[data-lpk][contenteditable]');
-  if (el || e.target.closest('a,button,summary')) { e.preventDefault(); e.stopPropagation(); }
+  if (img || el || e.target.closest('a,button,summary')) { e.preventDefault(); e.stopPropagation(); }
 }, true);
 document.addEventListener('focusout', e => { const el = e.target.closest && e.target.closest('[data-lpk][contenteditable]'); if (el) salvaCampo(el); });
 document.addEventListener('keydown', e => { if (editando && e.key === 'Enter' && e.target.closest && e.target.closest('[data-lpk][contenteditable]') && !e.shiftKey) { e.preventDefault(); e.target.blur(); } });
@@ -162,11 +232,16 @@ document.addEventListener('selectionchange', () => {
 const VIEWS = [['inicio', 'Início'], ['laboratorio', 'O laboratório'], ['pesquisa', 'Pesquisa'], ['extensao', 'Extensão'], ['mapa', 'Mapa'], ['educacao', 'Educação em saúde'], ['equipe', 'Equipe'], ['contato', 'Contato']];
 const bar = h('div', { id: 'lp-bar', hidden: '' },
   h('strong', { text: 'Editando a página' }),
-  h('span', { class: 'lp-hint', text: 'Clique num texto para escrever, numa foto para trocar. Salva sozinho ao sair do campo.' }),
+  h('span', { class: 'lp-hint', text: 'Clique para selecionar e escrever. Dois cliques numa foto para trocar. Salva sozinho.' }),
   h('label', { class: 'lp-go' }, 'Ir para ', (() => { const s = h('select', { onchange: e => { location.hash = '#' + e.target.value; } }); VIEWS.forEach(([v, n]) => s.append(h('option', { value: v, text: n }))); return s; })()),
   h('span', { id: 'lp-link', hidden: '' }, h('label', {}, 'Endereço do link ', h('input', { id: 'lp-href', type: 'url', placeholder: 'https://… ou mailto:…', onchange: e => { const a = $('#lp-link').__a; const v = e.target.value.trim(); if (a && /^(https:\/\/|mailto:|#)/.test(v)) { a.setAttribute('href', v); const c = a.closest('[data-lpk]'); salvaCampo(c); } else status('Use um endereço que comece com https://, mailto: ou #'); } }))),
   h('span', { id: 'lp-bstatus', 'aria-live': 'polite' }),
-  h('button', { class: 'btn solid', onclick: () => liga(false), text: 'Concluir' }));
+  h('button', { class: 'btn solid', onclick: () => liga(false), text: 'Concluir' }),
+  h('div', { id: 'lp-tools', hidden: '' }, h('span', { id: 'lp-what', class: 'lp-what' }),
+    h('button', { id: 'lp-up', onclick: () => move(-1), text: '↑ Subir' }), h('button', { id: 'lp-down', onclick: () => move(1), text: '↓ Descer' }),
+    h('button', { onclick: () => tamanho(-0.1), text: 'A− Menor' }), h('button', { onclick: () => tamanho(0.1), text: 'A+ Maior' }),
+    h('button', { id: 'lp-parent', onclick: () => sel && seleciona(sel.parentElement), text: 'Selecionar o bloco de fora' }),
+    h('button', { id: 'lp-hide', class: 'lp-hide', onclick: oculta, text: 'Ocultar' })));
 document.body.append(bar);
 
 /* ---------- 5. editores de listas ---------- */
@@ -174,6 +249,7 @@ const VIAS = [['oral', 'Via oral'], ['cutanea', 'Via cutânea']];
 const SCHEMA = {
   parasitos: { titulo: 'Fichas de parasitos', nome: 'd', campos: [['d', 'Doença'], ['np', 'Nome popular'], ['s', 'Nome científico'], ['g', 'Grupo', 'sel', [['Protozoário', 'Protozoário'], ['Helminto', 'Helminto']]], ['cls', 'Classificação'], ['v', 'Vias de transmissão', 'multi', VIAS], ['o', 'Biologia', 'area'], ['fi', 'Forma infectante', 'area'], ['t', 'Mecanismo de transmissão', 'area'], ['c', 'Manifestações clínicas', 'area'], ['dx', 'Diagnóstico laboratorial', 'area'], ['p', 'Profilaxia', 'area']], novo: () => ({ d: 'Nova ficha', np: '', s: '', g: 'Helminto', cls: '', v: ['oral'], o: '', fi: '', t: '', c: '', dx: '', p: '' }) },
   quiz: { titulo: 'Quiz', nome: 'q', campos: [['q', 'Pergunta', 'area'], ['a', 'Alternativas (uma por linha)', 'lines'], ['r', 'Alternativa certa', 'idx'], ['e', 'Explicação', 'area']], novo: () => ({ q: 'Nova pergunta', a: ['', '', ''], r: 0, e: '' }) },
+  equipe: { titulo: 'Equipe', nome: 'nome', campos: [['nome', 'Nome'], ['funcao', 'Função ou curso'], ['grupo', 'Grupo', 'sel', [['coord', 'Coordenação'], ['est', 'Estudantes']]], ['foto', 'Foto (opcional; sem foto aparecem as iniciais)', 'img']], novo: () => ({ nome: 'Novo integrante', funcao: '', grupo: 'est', foto: '' }) },
   plataformas: { titulo: 'Plataformas (celulares)', nome: 'n', fixo: true, campos: [['n', 'Nome'], ['u', 'Endereço do site'], ['d', 'Descrição', 'area'], ['l', 'Destaques (um por linha, no formato Título: texto)', 'pairs'], ['s', 'Nomes das telas (um por linha)', 'lines'], ['telas', 'Telas do celular (capturas na vertical)', 'imgs']] }
 };
 const MAPA = {
@@ -238,7 +314,7 @@ async function renderAdmin(forca) {
   sec.append(h('div', { class: 'sh' }, h('h2', { text: 'Área administrativa' }), h('p', { text: 'Edite os textos, as fotos e os dados do site do LaPaHV.' })));
   if (conectando) { sec.append(h('p', { class: 'lp-note', text: 'Conferindo sua conta…' })); return; }
   if (!admin) { sec.append(h('div', { class: 'lp-card' }, h('h3', { text: 'Entrar' }), h('p', { text: 'Só os e-mails autorizados pela equipe do LaPaHV podem administrar o site. Ao entrar, você recebe um código no seu e-mail.' }), h('a', { class: 'btn solid', href: '/admin/', text: 'Entrar com meu e-mail' }))); return; }
-  const tabs = [['visao', 'Visão geral'], ['parasitos', 'Fichas'], ['quiz', 'Quiz'], ['plataformas', 'Plataformas'], ['mapa', 'Mapa'], ['backup', 'Cópia de segurança']];
+  const tabs = [['visao', 'Visão geral'], ['parasitos', 'Fichas'], ['quiz', 'Quiz'], ['equipe', 'Equipe'], ['plataformas', 'Plataformas'], ['mapa', 'Mapa'], ['backup', 'Cópia de segurança']];
   sec.append(h('div', { class: 'lp-who' }, h('span', { text: 'Conectada como ' }), h('strong', { text: email || 'administradora' }), h('a', { class: 'lp-pill', href: '/cdn-cgi/access/logout', text: 'Sair' })));
   sec.append(h('div', { class: 'lp-tabs', role: 'tablist' }, tabs.map(([v, n]) => h('button', { class: 'pill-btn', 'aria-pressed': String(aba === v), onclick: () => trocaAba(v), text: n }))));
   const corpo = h('div', { class: 'lp-body' }); sec.append(corpo);
@@ -250,6 +326,14 @@ async function renderAdmin(forca) {
     const lista = h('ul', { class: 'lp-changes' });
     ks.forEach(k => { const d = textos[k], el = porChave[k]; lista.append(h('li', {}, h('span', { class: 'lp-where', text: (VIEWS.find(v => v[0] === d.onde) || [0, d.onde])[1] || '' }), h('span', { class: 'lp-txt', text: d.src ? 'Foto trocada' : norm(new DOMParser().parseFromString(d.html || '', 'text/html').body.textContent).slice(0, 90) }), h('button', { class: 'btn', text: 'Ver', onclick: () => { location.hash = '#' + (d.onde && VIEWS.some(v => v[0] === d.onde) ? d.onde : 'inicio'); setTimeout(() => el.scrollIntoView({ block: 'center' }), 60); } }), h('button', { class: 'btn', text: 'Voltar ao original', onclick: () => db.doc('textos/' + k).delete().catch(() => status('Não foi possível desfazer.')) }))); });
     corpo.append(h('div', { class: 'lp-card' }, h('h3', { text: 'Alterações na página' }), ks.length ? lista : h('p', { text: 'Nenhum texto ou foto foi alterado ainda.' }), orf.length ? h('p', { class: 'lp-note', text: 'Algumas alterações antigas não encontram mais o texto original na página (o texto de base mudou). Elas ficam guardadas na cópia de segurança.' }) : ''));
+    const ocl = (layout.ocultos || []).filter(k => porEk[k]), tml = Object.keys(layout.tam || {}).filter(k => porEk[k]);
+    if (ocl.length || tml.length || Object.keys(layout.ordem || {}).length) {
+      const ul = h('ul', { class: 'lp-changes' });
+      ocl.forEach(k => ul.append(h('li', {}, h('span', { class: 'lp-where', text: 'Oculto' }), h('span', { class: 'lp-txt', text: nomeDe(porEk[k]) + ': ' + norm(porEk[k].textContent || '').slice(0, 70) }), h('span'), h('button', { class: 'btn', text: 'Mostrar de novo', onclick: () => { layout.ocultos = layout.ocultos.filter(x => x !== k); aplicaLayout(); salvaLayout(); renderAdmin(true); } }))));
+      tml.forEach(k => ul.append(h('li', {}, h('span', { class: 'lp-where', text: Math.round(layout.tam[k] * 100) + '%' }), h('span', { class: 'lp-txt', text: nomeDe(porEk[k]) + ': ' + norm(porEk[k].textContent || '').slice(0, 70) }), h('span'), h('button', { class: 'btn', text: 'Tamanho original', onclick: () => { delete layout.tam[k]; aplicaLayout(); salvaLayout(); renderAdmin(true); } }))));
+      corpo.append(h('div', { class: 'lp-card' }, h('h3', { text: 'Organização da página' }), h('p', { text: 'Elementos ocultos e com tamanho alterado. A ordem dos blocos fica guardada e pode ser desfeita toda de uma vez.' }), ul,
+        h('div', { class: 'lp-row' }, h('button', { class: 'btn', text: 'Desfazer toda a organização', onclick: () => db.doc('dados/layout').delete().then(() => location.reload()) }))));
+    }
     corpo.append(h('div', { class: 'lp-card' }, h('h3', { text: 'Quem pode editar' }), h('p', { text: 'Entra no painel quem está na lista de e-mails da aplicação do Cloudflare Access que protege /admin/. Para dar ou tirar acesso, edite essa lista no painel do Cloudflare (Zero Trust › Access › Applications).' })));
     corpo.append(h('p', { class: 'lp-note', text: 'As mudanças aparecem para os visitantes em até um minuto.' }));
     return;
